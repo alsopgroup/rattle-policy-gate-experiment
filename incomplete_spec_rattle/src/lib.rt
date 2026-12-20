@@ -1,0 +1,43 @@
+//! Deliberately Incomplete Per-Order Spec Demo in real Anthropic Rattle (SPEC FAILURE).
+//! NEVER alters the approved SPEC.md.
+//! Demonstrates that Rattle PROVES submit_per_order meets its incomplete per-order spec
+//! (accepted => notional <= cap), YET two $6,000 orders accumulate $12,000 > $10,000 cap!
+
+pub const U64_MAX: u64 = 18_446_744_073_709_551_615;
+
+#[derive(Drop)]
+pub struct NaiveGate {
+    pub active_cap_cents: u64,
+    pub reserved_exposure: u64,
+}
+
+#[total]
+pub fn submit_per_order(state: &mut NaiveGate, notional_cents: u64) -> bool
+    ensures per_order_only {
+        (result ≡ true) → (notional_cents > 0) × (notional_cents ≤ state.old.active_cap_cents)
+    }
+{
+    if notional_cents > 0 && notional_cents <= state.active_cap_cents {
+        if state.reserved_exposure <= U64_MAX - notional_cents {
+            state.reserved_exposure = state.reserved_exposure + notional_cents;
+            return true;
+        }
+    }
+    false
+}
+
+#[cfg(test)]
+fn check(cond: bool) {
+    if !cond {
+        abort();
+    }
+}
+
+#[test]
+fn test_aggregate_breach_despite_proved_per_order_spec() {
+    let mut g = NaiveGate { active_cap_cents: 1_000_000, reserved_exposure: 0 };
+    let a1 = submit_per_order(&mut g, 600_000);
+    let a2 = submit_per_order(&mut g, 600_000);
+    // Both orders accepted despite $10,000 cap -> $12,000 aggregate breach!
+    check(a1 && a2 && g.reserved_exposure == 1_200_000 && g.reserved_exposure > g.active_cap_cents);
+}

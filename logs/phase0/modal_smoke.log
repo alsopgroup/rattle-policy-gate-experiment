@@ -1,0 +1,24 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-piFnZs3At0X5JZNRIyV63c
+✓ Created objects.
+├── 🔨 Created mount <repo>/modal_rattle.py
+├── 🔨 Created function smoke_check.
+└── 🔨 Created function phase0_bootstrap.
+=== Host ===
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
+arch=x86_64 nproc=2
+avx2=avx2
+               total        used        free      shared  buff/cache   available
+Mem:           396Gi        63Mi       396Gi          0B        31Mi       396Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+-               382G     0  382G   0% /__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V
+rustc 1.100.1 (20ddd0171 2026-11-25)
+stable-x86_64-unknown-linux-gnu (active, default)
+nightly-2026-08-15-x86_64-unknown-linux-gnu
+bazel 9.4.0
+vol_write=OK
+
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-piFnZs3At0X5JZNRIyV63c

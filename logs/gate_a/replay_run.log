@@ -1,0 +1,3 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/replay <repo>/fixtures/canonical_fixtures.json <repo>/logs/gate_a/gate_a_replay.json`
+Gate A replay complete: 19 scenarios replayed, 6 accepted intents written to harness MockOrderSink.

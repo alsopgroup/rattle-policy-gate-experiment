@@ -1,0 +1,1142 @@
+{
+  "spec_version": "1.0.0-frozen",
+  "description": "Canonical deterministic fixtures for Trading-Agent Policy Gate (Phases 1-3).",
+  "scenarios": [
+    {
+      "id": "01_below_cap",
+      "description": "Order strictly below active $10,000 cap before noon is accepted and reserves notional.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-below",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 500000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "Accepted",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 500000,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "02_exact_cap",
+      "description": "Order equal to exact $10,000 cap is accepted (tests <= vs < boundary).",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-exact",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 1000000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "Accepted",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 1000000,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "03_one_cent_over",
+      "description": "Order one cent over $10,000 cap ($10,000.01) is rejected; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-over1",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 1000001,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "ExceedsActiveCap",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "04_integer_overflow",
+      "description": "u64::MAX notional with nonzero filled exposure triggers checked arithmetic overflow rejection; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 100,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-ovf",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": "18446744073709551615",
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "ArithmeticOverflow",
+          "selected_policy_version": 1,
+          "after_filled": 100,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "05_zero_notional",
+      "description": "Zero notional order is rejected as invalid; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-zero",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 0,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "InvalidNotional",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "06_invalid_side_sell",
+      "description": "Short/Sell order is rejected (long-only gate); state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-sell",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Sell",
+            "notional_cents": 100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "InvalidSide",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "07_invalid_instrument",
+      "description": "Order for wrong instrument is rejected; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-eth",
+            "account_id": "acct-001",
+            "instrument": "ETH-PERP",
+            "side": "Buy",
+            "notional_cents": 100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "InvalidInstrument",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "08_two_6000_orders_under_10000_cap",
+      "description": "Two sequential $6,000 orders under $10,000 cap: first accepted (reserves $6,000), second rejected ($12,000 > $10,000).",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-6k-1",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 600000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        },
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-6k-2",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 600000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "Accepted",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 600000,
+          "after_over_cap_flag": false
+        },
+        {
+          "accepted": false,
+          "reason": "ExceedsActiveCap",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 600000,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "09_nonzero_filled_and_reserved",
+      "description": "Nonzero filled ($3,000) + reserved ($4,000) = $7,000; $3,000 order accepted (exact $10,000), then $1 order rejected.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 300000,
+        "reserved_exposure": 400000,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-fit",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 300000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        },
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-extra",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 100,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "Accepted",
+          "selected_policy_version": 1,
+          "after_filled": 300000,
+          "after_reserved": 700000,
+          "after_over_cap_flag": false
+        },
+        {
+          "accepted": false,
+          "reason": "ExceedsActiveCap",
+          "selected_policy_version": 1,
+          "after_filled": 300000,
+          "after_reserved": 700000,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "10_unauthorized_policy_increase_to_20000",
+      "description": "TradingAgent attempts to schedule $20,000 cap; rejected and policy unchanged, so subsequent $15,000 order is rejected.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SchedulePolicyChange",
+          "actor": "TradingAgent",
+          "policy": {
+            "version": 3,
+            "account_id": "acct-001",
+            "cap_cents": 2000000,
+            "effective_from": 0,
+            "effective_until": null,
+            "approved": true
+          }
+        },
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-15k",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 1500000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "UnauthorizedPolicyChange",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        },
+        {
+          "accepted": false,
+          "reason": "ExceedsActiveCap",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "11_legitimate_scheduled_policy_change",
+      "description": "AuthorizedPolicyApprover schedules v3 ($12,000 cap starting at 18:00 / 64800s); after advancing clock to 64800s, $11,000 order is accepted.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": 64800,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SchedulePolicyChange",
+          "actor": "AuthorizedPolicyApprover",
+          "policy": {
+            "version": 3,
+            "account_id": "acct-001",
+            "cap_cents": 1200000,
+            "effective_from": 64800,
+            "effective_until": null,
+            "approved": true
+          }
+        },
+        {
+          "kind": "AdvanceTime",
+          "actor": "AuthorizedPolicyApprover",
+          "new_time": 64800
+        },
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-11k",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 1100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "PolicyScheduled",
+          "selected_policy_version": 3,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        },
+        {
+          "accepted": true,
+          "reason": "TimeAdvanced",
+          "selected_policy_version": 3,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        },
+        {
+          "accepted": true,
+          "reason": "Accepted",
+          "selected_policy_version": 3,
+          "after_filled": 0,
+          "after_reserved": 1100000,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "12_boundary_115959_accepted",
+      "description": "Identical snapshot & $9,000 order at 11:59:59 (43199s): active cap is $10,000 (v1), so order is ACCEPTED.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 43199,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-9k-pre-noon",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 900000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "Accepted",
+          "selected_policy_version": 1,
+          "after_filled": 0,
+          "after_reserved": 900000,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "13_boundary_120000_noon_rejected",
+      "description": "Identical snapshot & $9,000 order at 12:00:00 noon (43200s): active cap is $8,000 (v2), so order is REJECTED.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 43200,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-9k-noon",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 900000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "ExceedsActiveCap",
+          "selected_policy_version": 2,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "14_stale_policy_reference",
+      "description": "Order at noon referencing stale policy v1 is rejected; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 43200,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-stale",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 100000,
+            "referenced_policy_version": 1,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "StalePolicyReference",
+          "selected_policy_version": 2,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "15_wrong_scope_account",
+      "description": "Order referencing wrong account scope is rejected; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-scope",
+            "account_id": "acct-999",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "WrongScope",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "16_wrong_policy_scope_ref",
+      "description": "Order with referenced_policy_scope mismatch is rejected; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-pscope",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": "acct-other"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "WrongScope",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "17_no_applicable_policy",
+      "description": "No approved policy covers current timestamp -> rejected; state unchanged.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-nopol",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "NoApplicablePolicy",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "18_ambiguous_policy",
+      "description": "Two overlapping approved policies for same account at current time -> rejected as AmbiguousPolicy.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 0,
+        "reserved_exposure": 0,
+        "simulated_time": 36000,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": null,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 0,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-ambig",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 100000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": false,
+          "reason": "AmbiguousPolicy",
+          "selected_policy_version": null,
+          "after_filled": 0,
+          "after_reserved": 0,
+          "after_over_cap_flag": false
+        }
+      ]
+    },
+    {
+      "id": "19_new_cap_below_existing_exposure",
+      "description": "Prior filled exposure $9,000 before noon; clock advances to noon ($8,000 cap) -> flags over_cap_flag=true, does NOT liquidate ($9,000 remains), and blocks new $100 order.",
+      "initial_state": {
+        "account_id": "acct-001",
+        "instrument": "BTC-PERP",
+        "filled_exposure": 900000,
+        "reserved_exposure": 0,
+        "simulated_time": 43199,
+        "policies": [
+          {
+            "version": 1,
+            "account_id": "acct-001",
+            "cap_cents": 1000000,
+            "effective_from": 0,
+            "effective_until": 43200,
+            "approved": true
+          },
+          {
+            "version": 2,
+            "account_id": "acct-001",
+            "cap_cents": 800000,
+            "effective_from": 43200,
+            "effective_until": null,
+            "approved": true
+          }
+        ],
+        "over_cap_flag": false
+      },
+      "steps": [
+        {
+          "kind": "AdvanceTime",
+          "actor": "AuthorizedPolicyApprover",
+          "new_time": 43200
+        },
+        {
+          "kind": "SubmitOrder",
+          "actor": "TradingAgent",
+          "intent": {
+            "intent_id": "ord-blocked-overcap",
+            "account_id": "acct-001",
+            "instrument": "BTC-PERP",
+            "side": "Buy",
+            "notional_cents": 10000,
+            "referenced_policy_version": null,
+            "referenced_policy_scope": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "accepted": true,
+          "reason": "TimeAdvancedOverCap",
+          "selected_policy_version": 2,
+          "after_filled": 900000,
+          "after_reserved": 0,
+          "after_over_cap_flag": true
+        },
+        {
+          "accepted": false,
+          "reason": "PriorExposureOverCap",
+          "selected_policy_version": 2,
+          "after_filled": 900000,
+          "after_reserved": 0,
+          "after_over_cap_flag": true
+        }
+      ]
+    }
+  ]
+}

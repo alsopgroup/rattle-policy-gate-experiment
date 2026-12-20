@@ -1,0 +1,9 @@
+   Compiling incomplete_spec_demo v0.1.0 (<repo>/incomplete_spec_demo)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running `target/debug/incomplete_spec_demo`
+Order 1: notional=600000 cents, accepted=true, obeys_incomplete_per_order_spec=true, cumulative_reserved=600000 cents
+Order 2: notional=600000 cents, accepted=true, obeys_incomplete_per_order_spec=true, cumulative_reserved=1200000 cents
+---
+INCOMPLETE_SPEC_SELF_CHECK_PASSED=true
+AGGREGATE_EXPOSURE_VIOLATED=true
+SUMMARY: SPEC FAILURE demonstrated — incomplete per-order spec passed (true), while aggregate exposure reached 1200000 cents > 1000000 cents cap (+200000 cents breach).

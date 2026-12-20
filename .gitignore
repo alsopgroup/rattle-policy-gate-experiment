@@ -1,0 +1,14 @@
+# Build artifacts
+gate_a_rust/target/
+incomplete_spec_demo/target/
+**/target/
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+.venv/
+.env
+.env.*
+
+# Upstream Anthropic Rattle checkout (not vendored; clone at the pinned commit, see README)
+upstream/

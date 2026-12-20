@@ -1,0 +1,10 @@
+{
+  "pinned_commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "host_arch": "arm64",
+  "docker_vm": "Arch=aarch64 CPUs=10 MemBytes=8218034176",
+  "phase0_command": "(cd upstream/rattle/antt && rustup target add x86_64-unknown-linux-musl) && (cd upstream/rattle/rattle && timeout 600 ./bootstrap.sh) [inside linux/amd64 Docker]",
+  "exit_code": 124,
+  "status": "not_run",
+  "rattle_available": false,
+  "reason": "Bounded 600s timeout hit during from-source ./bootstrap.sh inside linux/amd64 Docker on arm64 Mac (upstream requires 4-6h on 12 native x86-64 cores with 32 GiB RAM; Docker VM has ~7.65 GiB RAM)."
+}

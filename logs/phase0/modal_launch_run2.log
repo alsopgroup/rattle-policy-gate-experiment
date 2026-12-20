@@ -1,0 +1,30 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-cGLVwUXmg5JcxDdJMj0Ahp
+✓ Created objects.
+├── 🔨 Created mount <repo>/modal_rattle.py
+├── 🔨 Created function phase0_bootstrap.
+└── 🔨 Created function smoke_check.
+[2026-12-20T16:01:08Z] === Phase 0 Run 2 starting (16 vCPU, 48 GiB RAM, 512 GiB disk) ===
+[2026-12-20T16:01:08Z] $ uname -a && uname -m && nproc && (grep -m1 -o avx2 /proc/cpuinfo || echo NO_AVX2) && free -h && df -h
+[2026-12-20T16:01:09Z] Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
+[2026-12-20T16:01:09Z] x86_64
+[2026-12-20T16:01:09Z] 16
+[2026-12-20T16:01:09Z] avx2
+[2026-12-20T16:01:10Z]                total        used        free      shared  buff/cache   available
+[2026-12-20T16:01:10Z] Mem:           396Gi        63Mi       396Gi          0B        31Mi       396Gi
+[2026-12-20T16:01:11Z] Swap:             0B          0B          0B
+[2026-12-20T16:01:12Z] Filesystem      Size  Used Avail Use% Mounted on
+[2026-12-20T16:01:12Z] none            512G  4.0M  512G   1% /
+[2026-12-20T16:01:12Z] none            199G     0  199G   0% /dev
+[2026-12-20T16:01:12Z] none            397G     0  397G   0% /dev/shm
+[2026-12-20T16:01:12Z] none            199G     0  199G   0% /sys/fs/cgroup
+[2026-12-20T16:01:12Z] none            512G   11M  512G   1% /__modal/mounts
+[2026-12-20T16:01:13Z] none             45G  2.7G   42G   7% /run/modal.sock
+[2026-12-20T16:01:13Z] none            116G   12G  104G  10% /etc/resolv.conf
+[2026-12-20T16:01:13Z] none            512G   11M  512G   1% /__modal/volumes
+[2026-12-20T16:01:13Z] none            512G   11M  512G   1% /__modal/identity
+[2026-12-20T16:01:13Z] none            116G   12G  104G  10% /__modal/.debug_shell
+[2026-12-20T16:01:13Z] none            512G   11M  512G   1% /__modal/.task-startup
+[2026-12-20T16:01:14Z] none            4.0K     0  4.0K   0% /sys/devices/virtual/dmi
+[2026-12-20T16:01:14Z] none            512G   11M  512G   1% /__modal/.container-arguments
+[2026-12-20T16:01:14Z] [exit_code=0]

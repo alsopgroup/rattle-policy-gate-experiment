@@ -1,0 +1,4 @@
+fn main() -> u8 {
+    gate_b::run_canonical_19_scenarios();
+    0
+}

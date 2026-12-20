@@ -1,0 +1,1701 @@
+[2026-12-20T16:01:08Z] === Phase 0 Run 2 starting (16 vCPU, 48 GiB RAM, 512 GiB disk) ===
+[2026-12-20T16:01:08Z] $ uname -a && uname -m && nproc && (grep -m1 -o avx2 /proc/cpuinfo || echo NO_AVX2) && free -h && df -h
+[2026-12-20T16:01:09Z] Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
+[2026-12-20T16:01:09Z] x86_64
+[2026-12-20T16:01:09Z] 16
+[2026-12-20T16:01:09Z] avx2
+[2026-12-20T16:01:10Z]                total        used        free      shared  buff/cache   available
+[2026-12-20T16:01:10Z] Mem:           396Gi        63Mi       396Gi          0B        31Mi       396Gi
+[2026-12-20T16:01:11Z] Swap:             0B          0B          0B
+[2026-12-20T16:01:12Z] Filesystem      Size  Used Avail Use% Mounted on
+[2026-12-20T16:01:12Z] none            512G  4.0M  512G   1% /
+[2026-12-20T16:01:12Z] none            199G     0  199G   0% /dev
+[2026-12-20T16:01:12Z] none            397G     0  397G   0% /dev/shm
+[2026-12-20T16:01:12Z] none            199G     0  199G   0% /sys/fs/cgroup
+[2026-12-20T16:01:12Z] none            512G   11M  512G   1% /__modal/mounts
+[2026-12-20T16:01:13Z] none             45G  2.7G   42G   7% /run/modal.sock
+[2026-12-20T16:01:13Z] none            116G   12G  104G  10% /etc/resolv.conf
+[2026-12-20T16:01:13Z] none            512G   11M  512G   1% /__modal/volumes
+[2026-12-20T16:01:13Z] none            512G   11M  512G   1% /__modal/identity
+[2026-12-20T16:01:13Z] none            116G   12G  104G  10% /__modal/.debug_shell
+[2026-12-20T16:01:13Z] none            512G   11M  512G   1% /__modal/.task-startup
+[2026-12-20T16:01:14Z] none            4.0K     0  4.0K   0% /sys/devices/virtual/dmi
+[2026-12-20T16:01:14Z] none            512G   11M  512G   1% /__modal/.container-arguments
+[2026-12-20T16:01:14Z] [exit_code=0]
+[2026-12-20T16:01:21Z] Existing /vol/rattle found at HEAD=3237c1496bb7566637d2bacf51c67d8c984d4e56
+[2026-12-20T16:01:21Z] $ git -C /vol/rattle rev-parse HEAD && ls -ld /vol/rattle/antt/target 2>/dev/null || echo 'no antt/target cache yet'
+[2026-12-20T16:01:21Z] 3237c1496bb7566637d2bacf51c67d8c984d4e56
+[2026-12-20T16:01:21Z] no antt/target cache yet
+[2026-12-20T16:01:21Z] [exit_code=0]
+[2026-12-20T16:01:23Z] $ cd /vol/rattle/antt && rustup target add x86_64-unknown-linux-musl && cd /vol/rattle/rattle && ./bootstrap.sh
+[2026-12-20T16:01:24Z] info: component rust-std for target x86_64-unknown-linux-musl is up to date
+[2026-12-20T16:01:25Z] Stage 0
+[2026-12-20T16:01:26Z]      Locking 1 package to highest Rust 1.99.0-nightly compatible version
+[2026-12-20T16:01:26Z]       Adding mimalloc v0.1.52 (/vol/rattle/rattle/bootstrap/image/for-antt)
+[2026-12-20T16:01:34Z]     Finished `release` profile [optimized] target(s) in 8.89s
+[2026-12-20T16:01:37Z] compiler/backend/abi/tables/assembly/src/Print.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+[2026-12-20T16:03:32Z] Stage 1
+[2026-12-20T16:05:58Z] syntax: 509 batches
+[2026-12-20T16:11:31Z] names: core
+[2026-12-20T16:17:51Z] names: os
+[2026-12-20T16:18:22Z] names: access
+[2026-12-20T16:18:29Z] names: global
+[2026-12-20T16:18:34Z] names: alloc
+[2026-12-20T16:18:53Z] names: heap
+[2026-12-20T16:19:02Z] names: std
+[2026-12-20T16:23:14Z] names: std_lemmas
+[2026-12-20T16:23:39Z] names: goal_lemmas
+[2026-12-20T16:23:45Z] names: limits
+[2026-12-20T16:23:53Z] names: base
+[2026-12-20T16:24:02Z] names: encoding
+[2026-12-20T16:24:12Z] names: stack
+[2026-12-20T16:24:20Z] names: mir
+[2026-12-20T16:24:54Z] names: memo
+[2026-12-20T16:25:04Z] names: walk
+[2026-12-20T16:25:12Z] names: pool
+[2026-12-20T16:25:22Z] names: parallel
+[2026-12-20T16:25:31Z] names: types
+[2026-12-20T16:27:08Z] names: foreign
+[2026-12-20T16:27:24Z] names: layout
+[2026-12-20T16:27:39Z] names: object
+[2026-12-20T16:27:53Z] names: assembler
+[2026-12-20T16:28:05Z] names: adapters
+[2026-12-20T16:28:16Z] names: runtime
+[2026-12-20T16:28:29Z] names: hosted
+[2026-12-20T16:28:43Z] names: table_listings
+[2026-12-20T16:29:01Z] names: table_linking
+[2026-12-20T16:29:21Z] names: recipes
+[2026-12-20T16:29:38Z] names: tables
+[2026-12-20T16:29:53Z] names: x64_refinement
+[2026-12-20T16:30:06Z] names: x64_backend
+[2026-12-20T16:30:50Z] names: wide_run
+[2026-12-20T16:31:06Z] names: machine
+[2026-12-20T16:31:20Z] names: x64
+[2026-12-20T16:31:34Z] names: x64_support
+[2026-12-20T16:31:49Z] names: parts
+[2026-12-20T16:32:04Z] names: x64_theory
+[2026-12-20T16:32:20Z] names: x64_performs
+[2026-12-20T16:32:35Z] names: x86_processor
+[2026-12-20T16:32:51Z] names: assembler_theory
+[2026-12-20T16:33:07Z] names: o3_interface
+[2026-12-20T16:33:23Z] names: ids
+[2026-12-20T16:33:39Z] names: wide_limits
+[2026-12-20T16:33:55Z] names: mid
+[2026-12-20T16:34:12Z] names: o3_graph
+[2026-12-20T16:34:29Z] names: link
+[2026-12-20T16:34:48Z] names: linux
+[2026-12-20T16:35:06Z] names: runtime_theory
+[2026-12-20T16:35:23Z] names: x64_linking
+[2026-12-20T16:35:41Z] names: codegen
+[2026-12-20T16:36:03Z] names: mir_library
+[2026-12-20T16:36:25Z] names: link_prune
+[2026-12-20T16:36:45Z] names: field_order
+[2026-12-20T16:37:05Z] names: syntax
+[2026-12-20T16:37:50Z] names: expansion
+[2026-12-20T16:38:45Z] names: traits
+[2026-12-20T16:39:41Z] names: resolve
+[2026-12-20T16:43:20Z] names: link_versions
+[2026-12-20T16:43:52Z] names: file_header
+[2026-12-20T16:44:14Z] names: compiler_source
+[2026-12-20T16:44:39Z] names: sparse_file
+[2026-12-20T16:45:04Z] names: body
+[2026-12-20T16:45:33Z] names: known
+[2026-12-20T16:46:00Z] names: borrowck
+[2026-12-20T16:47:13Z] names: files
+[2026-12-20T16:47:42Z] names: held
+[2026-12-20T16:48:08Z] names: typeck
+[2026-12-20T16:49:25Z] names: elaborate
+[2026-12-20T16:52:32Z] names: engine
+[2026-12-20T16:53:08Z] names: interpreter
+[2026-12-20T16:53:46Z] names: lower
+[2026-12-20T16:54:49Z] names: lang_items
+[2026-12-20T16:55:19Z] names: driver
+[2026-12-20T16:56:31Z] names: cli
+[2026-12-20T16:57:07Z] names: bootstrap
+[2026-12-20T16:58:19Z] MIR: 2679 batches
+[2026-12-20T17:25:34Z] skipped 12607 core::num::elementary::lanes::of_wide: mismatched types
+[2026-12-20T17:25:34Z] skipped 12783 core::num::elementary::narrow::_::exp_m1: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12784 core::num::elementary::narrow::_::sinh: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12785 core::num::elementary::narrow::_::cosh: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12786 core::num::elementary::narrow::_::tanh: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12787 core::num::elementary::narrow::_::ln: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12788 core::num::elementary::narrow::_::log2: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12789 core::num::elementary::narrow::_::log10: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12790 core::num::elementary::narrow::_::ln_1p: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12791 core::num::elementary::narrow::_::asinh: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12792 core::num::elementary::narrow::_::acosh: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12793 core::num::elementary::narrow::_::atanh: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12794 core::num::elementary::narrow::_::sin: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12795 core::num::elementary::narrow::_::cos: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12796 core::num::elementary::narrow::_::tan: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12797 core::num::elementary::narrow::_::asin: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12798 core::num::elementary::narrow::_::acos: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12799 core::num::elementary::narrow::_::atan: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12800 core::num::elementary::narrow::_::cbrt: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12810 core::num::elementary::narrow::_::atan2: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12811 core::num::elementary::narrow::_::hypot: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12812 core::num::elementary::narrow::any_power: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12814 core::num::elementary::narrow::_::powf: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12816 core::num::elementary::narrow::_::atan2_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12817 core::num::elementary::narrow::_::hypot_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12838 core::num::elementary::nearest::_::exp_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12839 core::num::elementary::nearest::_::ln_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12840 core::num::elementary::nearest::_::exp_m1_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12841 core::num::elementary::nearest::_::ln_1p_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12842 core::num::elementary::nearest::_::tanh_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12843 core::num::elementary::nearest::_::atanh_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12844 core::num::elementary::nearest::_::asin_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12845 core::num::elementary::nearest::_::acos_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12846 core::num::elementary::nearest::_::atan_nearest: a macro declares a variable outside a block
+[2026-12-20T17:25:34Z] skipped 12912 core::num::nonzero::casts::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 12913 core::num::nonzero::casts::_::Error: its header is refused
+[2026-12-20T17:25:34Z] skipped 12914 core::num::nonzero::casts::_::try_from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1446 core::any::outline::_: a bound stays undecided
+[2026-12-20T17:25:34Z] skipped 1447 core::any::outline::table: a bound is ambiguous
+[2026-12-20T17:25:34Z] skipped 1628 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1629 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1630 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1631 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1632 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1633 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1634 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1635 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1636 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1637 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1638 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1639 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1640 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1641 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1642 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1643 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1644 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1645 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1646 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1647 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1648 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1649 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1650 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1651 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1652 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1653 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1654 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1655 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1656 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1657 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1658 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1659 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1660 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1661 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1662 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1663 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1664 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1665 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1666 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1667 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1668 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1669 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1670 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1671 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1672 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1673 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 1674 core::array::tuples::_: its header is refused
+[2026-12-20T17:25:34Z] skipped 1675 core::array::tuples::_::from: its header is refused
+[2026-12-20T17:25:34Z] skipped 17060 core::lang::rust::impls::_::eq: a bound doesn't hold
+[2026-12-20T17:25:34Z] skipped 17063 core::lang::rust::impls::_::partial_cmp: a bound doesn't hold
+[2026-12-20T17:25:34Z] skipped 17065 core::lang::rust::impls::_::cmp: a bound doesn't hold
+[2026-12-20T17:25:34Z] skipped 17067 core::lang::rust::impls::_::hash: a bound doesn't hold
+[2026-12-20T17:25:34Z] skipped 18618 alloc::object::calls::_::call_once: a `dyn` may be passed by value
+[2026-12-20T17:25:34Z] skipped 18627 alloc::object::calls::_::call_once: a `dyn` may be passed by value
+[2026-12-20T17:25:34Z] skipped 18636 alloc::object::calls::_::call_once: a `dyn` may be passed by value
+[2026-12-20T17:25:34Z] skipped 18645 alloc::object::calls::_::call_once: a `dyn` may be passed by value
+[2026-12-20T17:25:34Z] skipped 21630 std::env::strings::home_dir: no such method
+[2026-12-20T17:25:34Z] skipped 22709 std::fmt::targets::_::fmt: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 22711 std::fmt::targets::_::fmt: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 23235 std::fs::directory::_::next_entry: no such member
+[2026-12-20T17:25:34Z] skipped 24757 std::object::streams::_::read: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24758 std::object::streams::_::read_to_end: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24759 std::object::streams::_::read_to_string: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24760 std::object::streams::_::read_exact: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24761 std::object::streams::_::read_vectored: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24769 std::object::streams::_::fill_buf: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24770 std::object::streams::_::consume: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24771 std::object::streams::_::read_until: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24772 std::object::streams::_::skip_until: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24773 std::object::streams::_::read_line: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24781 std::object::streams::_::seek: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24782 std::object::streams::_::rewind: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24783 std::object::streams::_::stream_position: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24784 std::object::streams::_::seek_relative: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24791 std::object::streams::_::write: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24792 std::object::streams::_::flush: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24793 std::object::streams::_::write_all: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24794 std::object::streams::_::write_vectored: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24804 std::object::text::_::fmt: mismatched types
+[2026-12-20T17:25:34Z] skipped 24815 std::object::text::_::fmt: mismatched types
+[2026-12-20T17:25:34Z] skipped 24889 std::object::text::_::write_str: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 24890 std::object::text::_::write_char: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 25246 std::os::linux::select: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 25553 std::os::unix::ffi::_::as_bytes: no such method
+[2026-12-20T17:25:34Z] skipped 26459 std::thread::ending::LATE: control flow in a static or a pattern's constant
+[2026-12-20T17:25:34Z] skipped 28747 std::net::dns::exchange::ask: a move out of an array that has a drop
+[2026-12-20T17:25:34Z] skipped 2896 core::future::references::_::poll: no such method
+[2026-12-20T17:25:34Z] skipped 30010 std::os::unix::net::address::SocketAddrExt::from_abstract_name: its header is refused
+[2026-12-20T17:25:34Z] skipped 30013 std::os::unix::net::address::_::from_abstract_name: its header is refused
+[2026-12-20T17:25:34Z] skipped 30020 std::rc::object::counts::unproved::_::downcast: no such method
+[2026-12-20T17:25:34Z] skipped 30195 std::sync::arc::object::counts::unproved::_::downcast: no such method
+[2026-12-20T17:25:34Z] skipped 30285 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 30288 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 30297 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 30300 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 30303 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 30306 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 30309 std::targets::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 3815 core::iter::traits::_::next: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 3816 core::iter::traits::_::size_hint: mismatched types
+[2026-12-20T17:25:34Z] skipped 3817 core::iter::traits::_::nth: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 3822 core::iter::traits::_::next_back: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 3823 core::iter::traits::_::nth_back: elaboration wrote a body that isn't well formed
+[2026-12-20T17:25:34Z] skipped 3827 core::iter::traits::_::len: mismatched types
+[2026-12-20T17:25:34Z] skipped 8607 core::option::deref::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 8610 core::option::deref::_::to_target: nothing to dereference
+[2026-12-20T17:25:34Z] skipped 8622 core::option::deref::_::to_target: nothing to dereference
+[2026-12-20T17:28:28Z] survey: 9844 items
+[2026-12-20T17:29:28Z] survey: 1 items
+[2026-12-20T17:29:40Z] survey: 13 items
+[2026-12-20T17:29:52Z] survey: 49 items
+[2026-12-20T17:30:05Z] survey: 104 items
+[2026-12-20T17:30:20Z] survey: 233 items
+[2026-12-20T17:30:36Z] survey: 427 items
+[2026-12-20T17:30:55Z] survey: 783 items
+[2026-12-20T17:31:19Z] survey: 1525 items
+[2026-12-20T17:31:43Z] survey: 2213 items
+[2026-12-20T17:32:08Z] survey: 3075 items
+[2026-12-20T17:32:34Z] survey: 3802 items
+[2026-12-20T17:33:00Z] survey: 4386 items
+[2026-12-20T17:33:30Z] survey: 4735 items
+[2026-12-20T17:33:56Z] survey: 4949 items
+[2026-12-20T17:34:33Z] survey: 4830 items
+[2026-12-20T17:35:10Z] survey: 4445 items
+[2026-12-20T17:35:39Z] survey: 4288 items
+[2026-12-20T17:36:09Z] survey: 4033 items
+[2026-12-20T17:36:37Z] survey: 4016 items
+[2026-12-20T17:37:04Z] survey: 3885 items
+[2026-12-20T17:37:32Z] survey: 3602 items
+[2026-12-20T17:38:02Z] survey: 3172 items
+[2026-12-20T17:38:35Z] survey: 3058 items
+[2026-12-20T17:39:07Z] survey: 2987 items
+[2026-12-20T17:39:39Z] survey: 2908 items
+[2026-12-20T17:40:09Z] survey: 2449 items
+[2026-12-20T17:40:37Z] survey: 2052 items
+[2026-12-20T17:41:06Z] survey: 1645 items
+[2026-12-20T17:41:33Z] survey: 1312 items
+[2026-12-20T17:42:01Z] survey: 1010 items
+[2026-12-20T17:42:27Z] survey: 869 items
+[2026-12-20T17:42:54Z] survey: 664 items
+[2026-12-20T17:43:23Z] survey: 525 items
+[2026-12-20T17:43:51Z] survey: 402 items
+[2026-12-20T17:44:15Z] survey: 298 items
+[2026-12-20T17:44:35Z] survey: 202 items
+[2026-12-20T17:44:54Z] survey: 119 items
+[2026-12-20T17:45:12Z] survey: 82 items
+[2026-12-20T17:45:28Z] survey: 61 items
+[2026-12-20T17:45:44Z] survey: 33 items
+[2026-12-20T17:45:59Z] survey: 15 items
+[2026-12-20T17:46:14Z] survey: 3 items
+[2026-12-20T17:46:31Z] 11 functions aren't compiled, and overflow if they are called; /vol/rattle/rattle/build/stage1/bootstrap.work/stubs lists them
+[2026-12-20T17:47:16Z] code: 418 pieces
+[2026-12-20T18:04:52Z] not compiled: core::num::_::mul_add
+[2026-12-20T18:04:52Z] not compiled: core::num::_::sqrt
+[2026-12-20T18:04:52Z] not compiled: core::num::casts::to_u128
+[2026-12-20T18:04:52Z] not compiled: core::num::floats::_::ceil
+[2026-12-20T18:04:52Z] not compiled: core::num::floats::_::floor
+[2026-12-20T18:04:52Z] not compiled: core::num::floats::_::round
+[2026-12-20T18:04:52Z] not compiled: core::num::floats::_::round_ties_even
+[2026-12-20T18:04:52Z] not compiled: core::num::floats::_::trunc
+[2026-12-20T18:04:52Z] not compiled: interpreter::language::floats::nearest
+[2026-12-20T18:04:52Z] not compiled: interpreter::language::operators::float_remainder
+[2026-12-20T18:04:52Z] Stage 2
+[2026-12-20T18:04:53Z]   core
+[2026-12-20T18:08:26Z]   os
+[2026-12-20T18:08:34Z]   access
+[2026-12-20T18:08:39Z]   global
+[2026-12-20T18:08:45Z]   alloc
+[2026-12-20T18:08:56Z]   heap
+[2026-12-20T18:09:03Z]   std
+[2026-12-20T18:12:09Z]   accepted
+[2026-12-20T18:12:19Z]   std_lemmas
+[2026-12-20T18:12:30Z]   goal_lemmas
+[2026-12-20T18:12:41Z]   limits
+[2026-12-20T18:12:51Z]   base
+[2026-12-20T18:13:02Z]   encoding
+[2026-12-20T18:13:14Z]   pool
+[2026-12-20T18:13:25Z]   parallel
+[2026-12-20T18:13:35Z]   antt
+[2026-12-20T18:13:48Z]   stack
+[2026-12-20T18:13:58Z]   mir
+[2026-12-20T18:14:14Z]   memo
+[2026-12-20T18:14:25Z]   walk
+[2026-12-20T18:14:37Z]   types
+[2026-12-20T18:14:58Z]   foreign
+[2026-12-20T18:15:12Z]   layout
+[2026-12-20T18:15:26Z]   object
+[2026-12-20T18:15:39Z]   assembler
+[2026-12-20T18:15:50Z]   adapters
+[2026-12-20T18:16:04Z]   runtime
+[2026-12-20T18:16:16Z]   hosted
+[2026-12-20T18:16:29Z]   table_listings
+[2026-12-20T18:17:02Z]   table_linking
+[2026-12-20T18:17:12Z]   recipes
+[2026-12-20T18:17:25Z]   tables
+[2026-12-20T18:17:38Z]   x64_refinement
+[2026-12-20T18:17:50Z]   x64_backend
+[2026-12-20T18:18:06Z]   wide_run
+[2026-12-20T18:18:16Z]   machine
+[2026-12-20T18:18:26Z]   x64
+[2026-12-20T18:18:37Z]   x64_support
+[2026-12-20T18:18:48Z]   parts
+[2026-12-20T18:18:58Z]   x64_theory
+[2026-12-20T18:19:09Z]   x64_performs
+[2026-12-20T18:19:19Z]   x86_processor
+[2026-12-20T18:19:29Z]   assembler_theory
+[2026-12-20T18:19:39Z]   o3_interface
+[2026-12-20T18:19:51Z]   ids
+[2026-12-20T18:20:02Z]   wide_limits
+[2026-12-20T18:20:12Z]   mid
+[2026-12-20T18:20:23Z]   o3_graph
+[2026-12-20T18:20:35Z]   link
+[2026-12-20T18:20:47Z]   linux
+[2026-12-20T18:20:57Z]   runtime_theory
+[2026-12-20T18:21:08Z]   x64_linking
+[2026-12-20T18:21:21Z]   codegen
+[2026-12-20T18:21:38Z]   mir_library
+[2026-12-20T18:21:52Z]   beside
+[2026-12-20T18:22:04Z]   x64_routines
+[2026-12-20T18:22:15Z]   assembly_theory
+[2026-12-20T18:22:25Z]   x64_assembly
+[2026-12-20T18:22:36Z]   assembled
+[2026-12-20T18:22:48Z]   evidence
+[2026-12-20T18:22:58Z]   lanes
+[2026-12-20T18:23:12Z]   image_theory
+[2026-12-20T18:23:22Z]   x64_asm
+[2026-12-20T18:23:33Z]   x64_assemble_theory
+[2026-12-20T18:23:43Z]   o3_bytes
+[2026-12-20T18:23:54Z]   wide_low
+[2026-12-20T18:24:04Z]   wide_x64_low
+[2026-12-20T18:24:15Z]   cells_theory
+[2026-12-20T18:24:24Z]   x64_layout_theory
+[2026-12-20T18:24:35Z]   o3_emission
+[2026-12-20T18:24:46Z]   refusal
+[2026-12-20T18:24:57Z]   image
+[2026-12-20T18:25:07Z]   bits_theory
+[2026-12-20T18:25:17Z]   support
+[2026-12-20T18:25:28Z]   low_func
+[2026-12-20T18:25:38Z]   abi_theory
+[2026-12-20T18:25:48Z]   x64_encode
+[2026-12-20T18:25:59Z]   x64_assemble
+[2026-12-20T18:26:10Z]   ids_func
+[2026-12-20T18:26:20Z]   block_order
+[2026-12-20T18:26:30Z]   equation
+[2026-12-20T18:26:41Z]   alloc_theory
+[2026-12-20T18:26:51Z]   low_pairs
+[2026-12-20T18:27:01Z]   x64_convention
+[2026-12-20T18:27:11Z]   x64_machine
+[2026-12-20T18:27:22Z]   x64_layout
+[2026-12-20T18:27:34Z]   hooks
+[2026-12-20T18:27:44Z]   o3_emit
+[2026-12-20T18:27:57Z]   equation_func
+[2026-12-20T18:28:08Z]   register_alloc
+[2026-12-20T18:28:21Z]   lanes_theory
+[2026-12-20T18:28:31Z]   mid_func
+[2026-12-20T18:28:41Z]   mid_flow
+[2026-12-20T18:28:53Z]   simplify_theory
+[2026-12-20T18:29:03Z]   mid_pairs
+[2026-12-20T18:29:14Z]   check_rename
+[2026-12-20T18:29:25Z]   check_reshape
+[2026-12-20T18:29:36Z]   lower_build
+[2026-12-20T18:29:47Z]   lower_theory
+[2026-12-20T18:29:57Z]   lower_kit
+[2026-12-20T18:30:08Z]   lower_ops
+[2026-12-20T18:30:18Z]   walk_theory
+[2026-12-20T18:30:28Z]   walk_rules
+[2026-12-20T18:30:39Z]   expand_theory
+[2026-12-20T18:30:49Z]   shallow
+[2026-12-20T18:30:59Z]   expand
+[2026-12-20T18:31:11Z]   idle_theory
+[2026-12-20T18:31:21Z]   counted_theory
+[2026-12-20T18:31:31Z]   loops
+[2026-12-20T18:31:42Z]   selected
+[2026-12-20T18:31:52Z]   select_base
+[2026-12-20T18:32:04Z]   lower_wordwise
+[2026-12-20T18:32:14Z]   vector_theory
+[2026-12-20T18:32:24Z]   vector
+[2026-12-20T18:32:38Z]   packs_theory
+[2026-12-20T18:32:49Z]   versions_theory
+[2026-12-20T18:32:59Z]   pipeline_theory
+[2026-12-20T18:33:09Z]   simplify
+[2026-12-20T18:33:42Z]   tails
+[2026-12-20T18:33:53Z]   assumed
+[2026-12-20T18:34:03Z]   columns_theory
+[2026-12-20T18:34:13Z]   columns
+[2026-12-20T18:34:25Z]   check_alloc
+[2026-12-20T18:34:35Z]   share
+[2026-12-20T18:34:46Z]   x64_halves
+[2026-12-20T18:34:57Z]   x64_double_theory
+[2026-12-20T18:35:07Z]   x64_double
+[2026-12-20T18:35:19Z]   x64_select_theory
+[2026-12-20T18:35:30Z]   x64_select
+[2026-12-20T18:35:43Z]   o3_passes
+[2026-12-20T18:35:58Z]   o3_given
+[2026-12-20T18:36:09Z]   o3_pipeline
+[2026-12-20T18:36:22Z]   o3_refinement
+[2026-12-20T18:36:34Z]   o3_tracking
+[2026-12-20T18:36:46Z]   o3_rules
+[2026-12-20T18:36:58Z]   o3_lanes
+[2026-12-20T18:37:08Z]   o3_words
+[2026-12-20T18:37:20Z]   o3_homes
+[2026-12-20T18:37:32Z]   to_mid
+[2026-12-20T18:37:52Z]   fallback
+[2026-12-20T18:38:02Z]   o3
+[2026-12-20T18:38:18Z]   profile
+[2026-12-20T18:38:29Z]   o3_worker
+[2026-12-20T18:38:47Z]   flat_ir
+[2026-12-20T18:38:58Z]   flat_stages
+[2026-12-20T18:39:09Z]   flat_machine
+[2026-12-20T18:39:20Z]   flat_rules
+[2026-12-20T18:39:31Z]   flat_emission
+[2026-12-20T18:39:42Z]   flat_sweeping
+[2026-12-20T18:39:52Z]   specializer_rules
+[2026-12-20T18:40:02Z]   specializer_passes
+[2026-12-20T18:40:12Z]   resume
+[2026-12-20T18:40:23Z]   inlined
+[2026-12-20T18:40:34Z]   recursion_outcome
+[2026-12-20T18:40:45Z]   recurred
+[2026-12-20T18:40:56Z]   folded
+[2026-12-20T18:41:08Z]   static_loads
+[2026-12-20T18:41:20Z]   base_slices
+[2026-12-20T18:41:30Z]   specializer
+[2026-12-20T18:41:49Z]   flat
+[2026-12-20T18:42:11Z]   rewrite
+[2026-12-20T18:42:23Z]   apply
+[2026-12-20T18:42:35Z]   pruned
+[2026-12-20T18:42:47Z]   pruning
+[2026-12-20T18:42:59Z]   specialized
+[2026-12-20T18:43:12Z]   specializing
+[2026-12-20T18:43:32Z]   one_thread
+[2026-12-20T18:43:44Z]   rewrite_theory
+[2026-12-20T18:43:56Z]   plain_atomics
+[2026-12-20T18:44:08Z]   mir_optimizer
+[2026-12-20T18:44:28Z]   recursion
+[2026-12-20T18:44:39Z]   backend
+[2026-12-20T18:45:01Z]   objects
+[2026-12-20T18:45:22Z]   field_order
+[2026-12-20T18:45:35Z]   syntax
+[2026-12-20T18:45:49Z]   expansion
+[2026-12-20T18:46:02Z]   traits
+[2026-12-20T18:46:17Z]   resolve
+[2026-12-20T18:46:44Z]   link_versions
+[2026-12-20T18:46:58Z]   link_prune
+[2026-12-20T18:47:09Z]   file_header
+[2026-12-20T18:47:20Z]   compiler_source
+[2026-12-20T18:47:26Z]   sparse_file
+[2026-12-20T18:47:36Z]   body
+[2026-12-20T18:47:50Z]   known
+[2026-12-20T18:48:03Z]   borrowck
+[2026-12-20T18:48:22Z]   files
+[2026-12-20T18:48:32Z]   held
+[2026-12-20T18:48:45Z]   typeck
+[2026-12-20T18:49:05Z]   elaborate
+[2026-12-20T18:49:28Z]   engine
+[2026-12-20T18:49:39Z]   interpreter
+[2026-12-20T18:49:53Z]   lower
+[2026-12-20T18:50:10Z]   lang_items
+[2026-12-20T18:50:22Z]   driver
+[2026-12-20T18:50:55Z]   cli
+[2026-12-20T18:51:20Z]   quote
+[2026-12-20T18:51:31Z]   drafts
+[2026-12-20T18:51:44Z]   statements
+[2026-12-20T18:52:07Z]   goals
+[2026-12-20T18:52:24Z]   logic_hashes
+[2026-12-20T18:52:30Z]   known_logic
+[2026-12-20T18:52:40Z]   derivation
+[2026-12-20T18:52:56Z]   descriptions
+[2026-12-20T18:53:13Z]   levels
+[2026-12-20T18:53:28Z]   proof_terms
+[2026-12-20T18:54:07Z]   validation
+[2026-12-20T18:54:21Z]   prover
+[2026-12-20T18:55:00Z]   rattle
+[2026-12-20T18:57:25Z]    Compiling libc v0.2.189
+[2026-12-20T18:57:25Z]    Compiling autocfg v1.5.0
+[2026-12-20T18:57:25Z]    Compiling serde_core v1.0.229
+[2026-12-20T18:57:25Z]    Compiling zmij v1.0.23
+[2026-12-20T18:57:25Z]    Compiling antt-matches v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-matches)
+[2026-12-20T18:57:25Z]    Compiling serde_json v1.0.151
+[2026-12-20T18:57:25Z]    Compiling itoa v1.0.18
+[2026-12-20T18:57:25Z]    Compiling memchr v2.8.3
+[2026-12-20T18:57:25Z]    Compiling antt-elab v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-elab)
+[2026-12-20T18:57:25Z]    Compiling antt-meter v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-meter)
+[2026-12-20T18:57:26Z]    Compiling num-traits v0.2.19
+[2026-12-20T18:57:27Z]    Compiling num-integer v0.1.47
+[2026-12-20T18:57:27Z]    Compiling antt-appendvec v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-appendvec)
+[2026-12-20T18:57:27Z]    Compiling antt-process-sys v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-process-sys)
+[2026-12-20T18:57:27Z]    Compiling num-bigint v0.4.6
+[2026-12-20T18:57:27Z]    Compiling antt-bytes v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-bytes)
+[2026-12-20T18:57:27Z]    Compiling antt-terms v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-terms)
+[2026-12-20T18:57:28Z]    Compiling antt-ide v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-ide)
+[2026-12-20T18:57:28Z]    Compiling antt-values v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-values)
+[2026-12-20T18:57:28Z]    Compiling antt-judge v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/kernels/judge)
+[2026-12-20T18:57:29Z]    Compiling antt-formats v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-formats)
+[2026-12-20T18:57:30Z]    Compiling antt-tree v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-tree)
+[2026-12-20T18:57:30Z]    Compiling antt-text v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-text)
+[2026-12-20T18:57:35Z]    Compiling antt-refiner v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-refiner)
+[2026-12-20T18:57:37Z]    Compiling antt-native v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-native)
+[2026-12-20T18:57:50Z]    Compiling antt-tactics v0.0.0 (/vol/rattle/rattle/build/cargo/image/antt/crates/antt-tactics)
+[2026-12-20T18:59:26Z]    Compiling antt-facade v0.0.0 (/vol/rattle/rattle/build/cargo/image)
+[2026-12-20T19:13:05Z]     Finished `release` profile [optimized] target(s) in 15m 39s
+[2026-12-20T19:14:37Z] Stage 3
+[2026-12-20T19:14:39Z]   core
+[2026-12-20T19:15:28Z]   os
+[2026-12-20T19:15:30Z]   access
+[2026-12-20T19:15:31Z]   global
+[2026-12-20T19:15:33Z]   alloc
+[2026-12-20T19:15:36Z]   heap
+[2026-12-20T19:15:38Z]   std
+[2026-12-20T19:16:19Z]   accepted
+[2026-12-20T19:16:22Z]   std_lemmas
+[2026-12-20T19:16:25Z]   goal_lemmas
+[2026-12-20T19:16:27Z]   limits
+[2026-12-20T19:16:30Z]   base
+[2026-12-20T19:16:33Z]   encoding
+[2026-12-20T19:16:36Z]   pool
+[2026-12-20T19:16:39Z]   parallel
+[2026-12-20T19:16:42Z]   antt
+[2026-12-20T19:16:46Z]   stack
+[2026-12-20T19:16:49Z]   mir
+[2026-12-20T19:16:53Z]   memo
+[2026-12-20T19:16:56Z]   walk
+[2026-12-20T19:16:59Z]   types
+[2026-12-20T19:17:04Z]   foreign
+[2026-12-20T19:17:08Z]   layout
+[2026-12-20T19:17:11Z]   object
+[2026-12-20T19:17:14Z]   assembler
+[2026-12-20T19:17:17Z]   adapters
+[2026-12-20T19:17:21Z]   runtime
+[2026-12-20T19:17:24Z]   hosted
+[2026-12-20T19:17:28Z]   table_listings
+[2026-12-20T19:17:36Z]   table_linking
+[2026-12-20T19:17:39Z]   recipes
+[2026-12-20T19:17:43Z]   tables
+[2026-12-20T19:17:46Z]   x64_refinement
+[2026-12-20T19:17:49Z]   x64_backend
+[2026-12-20T19:17:54Z]   wide_run
+[2026-12-20T19:17:57Z]   machine
+[2026-12-20T19:18:00Z]   x64
+[2026-12-20T19:18:03Z]   x64_support
+[2026-12-20T19:18:05Z]   parts
+[2026-12-20T19:18:08Z]   x64_theory
+[2026-12-20T19:18:11Z]   x64_performs
+[2026-12-20T19:18:14Z]   x86_processor
+[2026-12-20T19:18:17Z]   assembler_theory
+[2026-12-20T19:18:20Z]   o3_interface
+[2026-12-20T19:18:23Z]   ids
+[2026-12-20T19:18:26Z]   wide_limits
+[2026-12-20T19:18:29Z]   mid
+[2026-12-20T19:18:32Z]   o3_graph
+[2026-12-20T19:18:36Z]   link
+[2026-12-20T19:18:39Z]   linux
+[2026-12-20T19:18:42Z]   runtime_theory
+[2026-12-20T19:18:45Z]   x64_linking
+[2026-12-20T19:18:48Z]   codegen
+[2026-12-20T19:18:53Z]   mir_library
+[2026-12-20T19:18:57Z]   beside
+[2026-12-20T19:19:00Z]   x64_routines
+[2026-12-20T19:19:03Z]   assembly_theory
+[2026-12-20T19:19:06Z]   x64_assembly
+[2026-12-20T19:19:09Z]   assembled
+[2026-12-20T19:19:13Z]   evidence
+[2026-12-20T19:19:15Z]   lanes
+[2026-12-20T19:19:19Z]   image_theory
+[2026-12-20T19:19:22Z]   x64_asm
+[2026-12-20T19:19:25Z]   x64_assemble_theory
+[2026-12-20T19:19:28Z]   o3_bytes
+[2026-12-20T19:19:31Z]   wide_low
+[2026-12-20T19:19:34Z]   wide_x64_low
+[2026-12-20T19:19:37Z]   cells_theory
+[2026-12-20T19:19:40Z]   x64_layout_theory
+[2026-12-20T19:19:43Z]   o3_emission
+[2026-12-20T19:19:46Z]   refusal
+[2026-12-20T19:19:49Z]   image
+[2026-12-20T19:19:51Z]   bits_theory
+[2026-12-20T19:19:54Z]   support
+[2026-12-20T19:19:57Z]   low_func
+[2026-12-20T19:20:00Z]   abi_theory
+[2026-12-20T19:20:03Z]   x64_encode
+[2026-12-20T19:20:06Z]   x64_assemble
+[2026-12-20T19:20:09Z]   ids_func
+[2026-12-20T19:20:12Z]   block_order
+[2026-12-20T19:20:15Z]   equation
+[2026-12-20T19:20:18Z]   alloc_theory
+[2026-12-20T19:20:20Z]   low_pairs
+[2026-12-20T19:20:23Z]   x64_convention
+[2026-12-20T19:20:26Z]   x64_machine
+[2026-12-20T19:20:29Z]   x64_layout
+[2026-12-20T19:20:32Z]   hooks
+[2026-12-20T19:20:35Z]   o3_emit
+[2026-12-20T19:20:39Z]   equation_func
+[2026-12-20T19:20:42Z]   register_alloc
+[2026-12-20T19:20:46Z]   lanes_theory
+[2026-12-20T19:20:48Z]   mid_func
+[2026-12-20T19:20:51Z]   mid_flow
+[2026-12-20T19:20:54Z]   simplify_theory
+[2026-12-20T19:20:57Z]   mid_pairs
+[2026-12-20T19:21:00Z]   check_rename
+[2026-12-20T19:21:03Z]   check_reshape
+[2026-12-20T19:21:06Z]   lower_build
+[2026-12-20T19:21:09Z]   lower_theory
+[2026-12-20T19:21:11Z]   lower_kit
+[2026-12-20T19:21:14Z]   lower_ops
+[2026-12-20T19:21:17Z]   walk_theory
+[2026-12-20T19:21:20Z]   walk_rules
+[2026-12-20T19:21:23Z]   expand_theory
+[2026-12-20T19:21:25Z]   shallow
+[2026-12-20T19:21:28Z]   expand
+[2026-12-20T19:21:32Z]   idle_theory
+[2026-12-20T19:21:34Z]   counted_theory
+[2026-12-20T19:21:37Z]   loops
+[2026-12-20T19:21:40Z]   selected
+[2026-12-20T19:21:43Z]   select_base
+[2026-12-20T19:21:46Z]   lower_wordwise
+[2026-12-20T19:21:49Z]   vector_theory
+[2026-12-20T19:21:52Z]   vector
+[2026-12-20T19:21:56Z]   packs_theory
+[2026-12-20T19:21:59Z]   versions_theory
+[2026-12-20T19:22:01Z]   pipeline_theory
+[2026-12-20T19:22:04Z]   simplify
+[2026-12-20T19:22:13Z]   tails
+[2026-12-20T19:22:16Z]   assumed
+[2026-12-20T19:22:19Z]   columns_theory
+[2026-12-20T19:22:22Z]   columns
+[2026-12-20T19:22:25Z]   check_alloc
+[2026-12-20T19:22:28Z]   share
+[2026-12-20T19:22:31Z]   x64_halves
+[2026-12-20T19:22:34Z]   x64_double_theory
+[2026-12-20T19:22:37Z]   x64_double
+[2026-12-20T19:22:40Z]   x64_select_theory
+[2026-12-20T19:22:43Z]   x64_select
+[2026-12-20T19:22:47Z]   o3_passes
+[2026-12-20T19:22:51Z]   o3_given
+[2026-12-20T19:22:53Z]   o3_pipeline
+[2026-12-20T19:22:57Z]   o3_refinement
+[2026-12-20T19:23:00Z]   o3_tracking
+[2026-12-20T19:23:04Z]   o3_rules
+[2026-12-20T19:23:07Z]   o3_lanes
+[2026-12-20T19:23:10Z]   o3_words
+[2026-12-20T19:23:13Z]   o3_homes
+[2026-12-20T19:23:16Z]   to_mid
+[2026-12-20T19:23:21Z]   fallback
+[2026-12-20T19:23:24Z]   o3
+[2026-12-20T19:23:29Z]   profile
+[2026-12-20T19:23:31Z]   o3_worker
+[2026-12-20T19:23:36Z]   flat_ir
+[2026-12-20T19:23:40Z]   flat_stages
+[2026-12-20T19:23:43Z]   flat_machine
+[2026-12-20T19:23:46Z]   flat_rules
+[2026-12-20T19:23:49Z]   flat_emission
+[2026-12-20T19:23:52Z]   flat_sweeping
+[2026-12-20T19:23:55Z]   specializer_rules
+[2026-12-20T19:23:57Z]   specializer_passes
+[2026-12-20T19:24:00Z]   resume
+[2026-12-20T19:24:03Z]   inlined
+[2026-12-20T19:24:06Z]   recursion_outcome
+[2026-12-20T19:24:09Z]   recurred
+[2026-12-20T19:24:12Z]   folded
+[2026-12-20T19:24:15Z]   static_loads
+[2026-12-20T19:24:19Z]   base_slices
+[2026-12-20T19:24:21Z]   specializer
+[2026-12-20T19:24:27Z]   flat
+[2026-12-20T19:24:33Z]   rewrite
+[2026-12-20T19:24:36Z]   apply
+[2026-12-20T19:24:40Z]   pruned
+[2026-12-20T19:24:43Z]   pruning
+[2026-12-20T19:24:46Z]   specialized
+[2026-12-20T19:24:50Z]   specializing
+[2026-12-20T19:24:55Z]   one_thread
+[2026-12-20T19:24:59Z]   rewrite_theory
+[2026-12-20T19:25:02Z]   plain_atomics
+[2026-12-20T19:25:05Z]   mir_optimizer
+[2026-12-20T19:25:11Z]   recursion
+[2026-12-20T19:25:14Z]   backend
+[2026-12-20T19:25:20Z]   objects
+[2026-12-20T19:25:26Z]   field_order
+[2026-12-20T19:25:29Z]   syntax
+[2026-12-20T19:25:33Z]   expansion
+[2026-12-20T19:25:37Z]   traits
+[2026-12-20T19:25:41Z]   resolve
+[2026-12-20T19:25:48Z]   link_versions
+[2026-12-20T19:25:52Z]   link_prune
+[2026-12-20T19:25:55Z]   file_header
+[2026-12-20T19:25:58Z]   compiler_source
+[2026-12-20T19:26:00Z]   sparse_file
+[2026-12-20T19:26:03Z]   body
+[2026-12-20T19:26:07Z]   known
+[2026-12-20T19:26:10Z]   borrowck
+[2026-12-20T19:26:16Z]   files
+[2026-12-20T19:26:19Z]   held
+[2026-12-20T19:26:22Z]   typeck
+[2026-12-20T19:26:28Z]   elaborate
+[2026-12-20T19:26:34Z]   engine
+[2026-12-20T19:26:37Z]   interpreter
+[2026-12-20T19:26:41Z]   lower
+[2026-12-20T19:26:45Z]   lang_items
+[2026-12-20T19:26:49Z]   driver
+[2026-12-20T19:26:57Z]   cli
+[2026-12-20T19:27:04Z]   quote
+[2026-12-20T19:27:07Z]   drafts
+[2026-12-20T19:27:11Z]   statements
+[2026-12-20T19:27:18Z]   goals
+[2026-12-20T19:27:22Z]   logic_hashes
+[2026-12-20T19:27:24Z]   known_logic
+[2026-12-20T19:27:27Z]   derivation
+[2026-12-20T19:27:31Z]   descriptions
+[2026-12-20T19:27:35Z]   levels
+[2026-12-20T19:27:40Z]   proof_terms
+[2026-12-20T19:27:50Z]   validation
+[2026-12-20T19:27:54Z]   prover
+[2026-12-20T19:28:04Z]   rattle
+[2026-12-20T19:30:43Z] Stage 4
+[2026-12-20T19:30:45Z]   core
+[2026-12-20T19:30:47Z]   os
+[2026-12-20T19:30:47Z]   access
+[2026-12-20T19:30:47Z]   global
+[2026-12-20T19:30:47Z]   alloc
+[2026-12-20T19:30:47Z]   heap
+[2026-12-20T19:30:47Z]   std
+[2026-12-20T19:30:49Z]   accepted
+[2026-12-20T19:30:49Z]   std_lemmas
+[2026-12-20T19:30:49Z]   goal_lemmas
+[2026-12-20T19:30:50Z]   limits
+[2026-12-20T19:30:50Z]   base
+[2026-12-20T19:30:50Z]   encoding
+[2026-12-20T19:30:50Z]   pool
+[2026-12-20T19:30:50Z]   parallel
+[2026-12-20T19:30:50Z]   antt
+[2026-12-20T19:30:51Z]   stack
+[2026-12-20T19:30:51Z]   mir
+[2026-12-20T19:30:51Z]   memo
+[2026-12-20T19:30:51Z]   walk
+[2026-12-20T19:30:52Z]   types
+[2026-12-20T19:30:52Z]   foreign
+[2026-12-20T19:30:52Z]   layout
+[2026-12-20T19:30:52Z]   object
+[2026-12-20T19:30:53Z]   assembler
+[2026-12-20T19:30:53Z]   adapters
+[2026-12-20T19:30:53Z]   runtime
+[2026-12-20T19:30:53Z]   hosted
+[2026-12-20T19:30:54Z]   table_listings
+[2026-12-20T19:30:54Z]   table_linking
+[2026-12-20T19:30:54Z]   recipes
+[2026-12-20T19:30:54Z]   tables
+[2026-12-20T19:30:55Z]   x64_refinement
+[2026-12-20T19:30:55Z]   x64_backend
+[2026-12-20T19:30:55Z]   wide_run
+[2026-12-20T19:30:55Z]   machine
+[2026-12-20T19:30:55Z]   x64
+[2026-12-20T19:30:56Z]   x64_support
+[2026-12-20T19:30:56Z]   parts
+[2026-12-20T19:30:56Z]   x64_theory
+[2026-12-20T19:30:56Z]   x64_performs
+[2026-12-20T19:30:56Z]   x86_processor
+[2026-12-20T19:30:57Z]   assembler_theory
+[2026-12-20T19:30:57Z]   o3_interface
+[2026-12-20T19:30:57Z]   ids
+[2026-12-20T19:30:57Z]   wide_limits
+[2026-12-20T19:30:57Z]   mid
+[2026-12-20T19:30:58Z]   o3_graph
+[2026-12-20T19:30:58Z]   link
+[2026-12-20T19:30:58Z]   linux
+[2026-12-20T19:30:58Z]   runtime_theory
+[2026-12-20T19:30:59Z]   x64_linking
+[2026-12-20T19:30:59Z]   codegen
+[2026-12-20T19:30:59Z]   mir_library
+[2026-12-20T19:31:00Z]   beside
+[2026-12-20T19:31:00Z]   x64_routines
+[2026-12-20T19:31:00Z]   assembly_theory
+[2026-12-20T19:31:00Z]   x64_assembly
+[2026-12-20T19:31:00Z]   assembled
+[2026-12-20T19:31:01Z]   evidence
+[2026-12-20T19:31:01Z]   lanes
+[2026-12-20T19:31:01Z]   image_theory
+[2026-12-20T19:31:01Z]   x64_asm
+[2026-12-20T19:31:01Z]   x64_assemble_theory
+[2026-12-20T19:31:02Z]   o3_bytes
+[2026-12-20T19:31:02Z]   wide_low
+[2026-12-20T19:31:02Z]   wide_x64_low
+[2026-12-20T19:31:02Z]   cells_theory
+[2026-12-20T19:31:02Z]   x64_layout_theory
+[2026-12-20T19:31:03Z]   o3_emission
+[2026-12-20T19:31:03Z]   refusal
+[2026-12-20T19:31:03Z]   image
+[2026-12-20T19:31:03Z]   bits_theory
+[2026-12-20T19:31:03Z]   support
+[2026-12-20T19:31:04Z]   low_func
+[2026-12-20T19:31:04Z]   abi_theory
+[2026-12-20T19:31:04Z]   x64_encode
+[2026-12-20T19:31:04Z]   x64_assemble
+[2026-12-20T19:31:05Z]   ids_func
+[2026-12-20T19:31:05Z]   block_order
+[2026-12-20T19:31:05Z]   equation
+[2026-12-20T19:31:05Z]   alloc_theory
+[2026-12-20T19:31:05Z]   low_pairs
+[2026-12-20T19:31:06Z]   x64_convention
+[2026-12-20T19:31:06Z]   x64_machine
+[2026-12-20T19:31:06Z]   x64_layout
+[2026-12-20T19:31:06Z]   hooks
+[2026-12-20T19:31:06Z]   o3_emit
+[2026-12-20T19:31:07Z]   equation_func
+[2026-12-20T19:31:07Z]   register_alloc
+[2026-12-20T19:31:07Z]   lanes_theory
+[2026-12-20T19:31:07Z]   mid_func
+[2026-12-20T19:31:08Z]   mid_flow
+[2026-12-20T19:31:08Z]   simplify_theory
+[2026-12-20T19:31:08Z]   mid_pairs
+[2026-12-20T19:31:08Z]   check_rename
+[2026-12-20T19:31:09Z]   check_reshape
+[2026-12-20T19:31:09Z]   lower_build
+[2026-12-20T19:31:09Z]   lower_theory
+[2026-12-20T19:31:09Z]   lower_kit
+[2026-12-20T19:31:09Z]   lower_ops
+[2026-12-20T19:31:10Z]   walk_theory
+[2026-12-20T19:31:10Z]   walk_rules
+[2026-12-20T19:31:10Z]   expand_theory
+[2026-12-20T19:31:10Z]   shallow
+[2026-12-20T19:31:10Z]   expand
+[2026-12-20T19:31:11Z]   idle_theory
+[2026-12-20T19:31:11Z]   counted_theory
+[2026-12-20T19:31:11Z]   loops
+[2026-12-20T19:31:11Z]   selected
+[2026-12-20T19:31:11Z]   select_base
+[2026-12-20T19:31:12Z]   lower_wordwise
+[2026-12-20T19:31:12Z]   vector_theory
+[2026-12-20T19:31:12Z]   vector
+[2026-12-20T19:31:12Z]   packs_theory
+[2026-12-20T19:31:13Z]   versions_theory
+[2026-12-20T19:31:13Z]   pipeline_theory
+[2026-12-20T19:31:13Z]   simplify
+[2026-12-20T19:31:14Z]   tails
+[2026-12-20T19:31:14Z]   assumed
+[2026-12-20T19:31:14Z]   columns_theory
+[2026-12-20T19:31:14Z]   columns
+[2026-12-20T19:31:14Z]   check_alloc
+[2026-12-20T19:31:15Z]   share
+[2026-12-20T19:31:15Z]   x64_halves
+[2026-12-20T19:31:15Z]   x64_double_theory
+[2026-12-20T19:31:15Z]   x64_double
+[2026-12-20T19:31:16Z]   x64_select_theory
+[2026-12-20T19:31:16Z]   x64_select
+[2026-12-20T19:31:16Z]   o3_passes
+[2026-12-20T19:31:17Z]   o3_given
+[2026-12-20T19:31:17Z]   o3_pipeline
+[2026-12-20T19:31:17Z]   o3_refinement
+[2026-12-20T19:31:17Z]   o3_tracking
+[2026-12-20T19:31:17Z]   o3_rules
+[2026-12-20T19:31:18Z]   o3_lanes
+[2026-12-20T19:31:18Z]   o3_words
+[2026-12-20T19:31:18Z]   o3_homes
+[2026-12-20T19:31:18Z]   to_mid
+[2026-12-20T19:31:19Z]   fallback
+[2026-12-20T19:31:19Z]   o3
+[2026-12-20T19:31:19Z]   profile
+[2026-12-20T19:31:19Z]   o3_worker
+[2026-12-20T19:31:20Z]   flat_ir
+[2026-12-20T19:31:20Z]   flat_stages
+[2026-12-20T19:31:20Z]   flat_machine
+[2026-12-20T19:31:20Z]   flat_rules
+[2026-12-20T19:31:21Z]   flat_emission
+[2026-12-20T19:31:21Z]   flat_sweeping
+[2026-12-20T19:31:21Z]   specializer_rules
+[2026-12-20T19:31:21Z]   specializer_passes
+[2026-12-20T19:31:21Z]   resume
+[2026-12-20T19:31:22Z]   inlined
+[2026-12-20T19:31:22Z]   recursion_outcome
+[2026-12-20T19:31:22Z]   recurred
+[2026-12-20T19:31:22Z]   folded
+[2026-12-20T19:31:22Z]   static_loads
+[2026-12-20T19:31:23Z]   base_slices
+[2026-12-20T19:31:23Z]   specializer
+[2026-12-20T19:31:23Z]   flat
+[2026-12-20T19:31:24Z]   rewrite
+[2026-12-20T19:31:24Z]   apply
+[2026-12-20T19:31:24Z]   pruned
+[2026-12-20T19:31:24Z]   pruning
+[2026-12-20T19:31:25Z]   specialized
+[2026-12-20T19:31:25Z]   specializing
+[2026-12-20T19:31:25Z]   one_thread
+[2026-12-20T19:31:26Z]   rewrite_theory
+[2026-12-20T19:31:26Z]   plain_atomics
+[2026-12-20T19:31:26Z]   mir_optimizer
+[2026-12-20T19:31:27Z]   recursion
+[2026-12-20T19:31:27Z]   backend
+[2026-12-20T19:31:27Z]   objects
+[2026-12-20T19:31:28Z]   field_order
+[2026-12-20T19:31:28Z]   syntax
+[2026-12-20T19:31:28Z]   expansion
+[2026-12-20T19:31:28Z]   traits
+[2026-12-20T19:31:29Z]   resolve
+[2026-12-20T19:31:29Z]   link_versions
+[2026-12-20T19:31:29Z]   link_prune
+[2026-12-20T19:31:29Z]   file_header
+[2026-12-20T19:31:30Z]   compiler_source
+[2026-12-20T19:31:30Z]   sparse_file
+[2026-12-20T19:31:30Z]   body
+[2026-12-20T19:31:30Z]   known
+[2026-12-20T19:31:30Z]   borrowck
+[2026-12-20T19:31:31Z]   files
+[2026-12-20T19:31:31Z]   held
+[2026-12-20T19:31:31Z]   typeck
+[2026-12-20T19:31:32Z]   elaborate
+[2026-12-20T19:31:32Z]   engine
+[2026-12-20T19:31:32Z]   interpreter
+[2026-12-20T19:31:32Z]   lower
+[2026-12-20T19:31:33Z]   lang_items
+[2026-12-20T19:31:33Z]   driver
+[2026-12-20T19:31:34Z]   cli
+[2026-12-20T19:31:34Z]   quote
+[2026-12-20T19:31:34Z]   drafts
+[2026-12-20T19:31:34Z]   statements
+[2026-12-20T19:31:35Z]   goals
+[2026-12-20T19:31:35Z]   logic_hashes
+[2026-12-20T19:31:35Z]   known_logic
+[2026-12-20T19:31:35Z]   derivation
+[2026-12-20T19:31:36Z]   descriptions
+[2026-12-20T19:31:36Z]   levels
+[2026-12-20T19:31:36Z]   proof_terms
+[2026-12-20T19:31:37Z]   validation
+[2026-12-20T19:31:37Z]   prover
+[2026-12-20T19:31:38Z]   rattle
+[2026-12-20T19:31:48Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `runtime::fills::fill_all` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:48Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `tables::line::add_all` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:49Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `hosted::image::impl-Image::all_stubs` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:49Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `adapters::code::assemble` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:49Z] note: `layout::table::impl-Table-a::instance#d2e178ebe203c94b` stays a call in `stack::machine::run#14bbc6871bb23c26` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::pack::check_after#1e4259475e806343` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::pack::check_after#2afc8e5966439dc8` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::pack::check_after#53541c31de183b8f` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::pack::check_after#82eda33ff4b70c4d` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::pack::check_after#919fe5da5cf2b4c2` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#2cc3d3aada782d4d` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:50Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `x64_backend::call::impl-Codegen-a::pass_each_word` and 74 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `mir::body::impl-Iterator-for-Body-a::next` stays a call in `x64_backend::statement::impl-Codegen-a::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:31:56Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:07Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `codegen::scopes::add_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:54Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:54Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:54Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:54Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:54Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::body::impl-BodyBuf::push` stays a call in `resume::shift::with_exits` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `resume::labels::begin_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:32:55Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:02Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `to_mid::shared::wrapper::assemble` and 12 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::body::impl-BodyBuf::push` stays a call in `plain_atomics::bodies::plain_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::body::impl-BodyBuf::push` stays a call in `static_loads::bodies::fold_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:06Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:08Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `layout::table::impl-Table-a::instance#8eabe33528fbe47b` stays a call in `stack::machine::run#0077f5508e743f4f` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::body::impl-Iterator-for-Body-a::next` stays a call in `specializer::decode::assigned::impl-Machine-Body-a-for-Watch::start` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `specializer::decode::statements::faults` stays a call in `specializer::decode::statements::impl-Machine-Body-a-for-Reader-a::start` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `specializer::decode::statements::open_any_switch` stays a call in `specializer::decode::statements::read_statements` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::body::impl-Iterator-for-Body-a::next` stays a call in `mir_optimizer::passes::devirtualize::devirtualize` and 15 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `mir_optimizer::passes::control::impl-Control-b::body` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir_optimizer::passes::control::impl-Control-b::body` stays a call in `stack::machine::run#1da87f7e69f5ddb7` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:26Z] note: `mir_optimizer::passes::propagate::bodies::impl-Propagator::branch` stays a call in `mir_optimizer::passes::propagate::bodies::impl-Machine-Body-b-for-Propagation-x-t::start` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::body::impl-BodyBuf::push` stays a call in `lower::emitter::impl-Emitter-a-f-e::finish` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `lower::built_in::impl-Context-a::built_ins_in` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:31Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `lower::built_in::call_pointer` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `interpreter::denotation::expressions::impl-Evaluator::binary` stays a call in `interpreter::machine::impl-Machine-a::run_to_end` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `interpreter::denotation::frame::impl-Frame-a::next_statement` stays a call in `interpreter::machine::impl-Machine-a::run_to_end` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:33Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `interpreter::machine::freeze::repeat_last` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::emit::impl-Emitter::op` stays a call in `elaborate::emit::nesting::impl-Emitter::statements` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_control` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_guard` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_lending` stays a call in `elaborate::walk::functions::impl-Walk-a::function` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_matching` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_operand` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_place` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:33:42Z] note: `elaborate::walk::task::impl-Walk-a::perform_statement` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:03Z] note: `mir::constant::impl-Iterator-for-Constants-a::next` stays a call in `goals::tables::impl-Plan-a::reading` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:03Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:03Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:03Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:03Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:03Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:08Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `driver::passes::locations::in_words` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:14Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `driver::passes::locations::in_words` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:22Z] note: `syntax::view::items::impl-Item-a::kind` stays a call in `statements::stating::summarize` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::body::impl-BodyBuf::push` stays a call in `prover::verdict::assuming::add_stand_ins` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:23Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:35Z] note: `mir::body::impl-crate-pack-Pack-a-for-Statement-a::read` stays a call in `proof_terms::resources::hands::impl-Builder-a::finish_hand` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:34:36Z] Stage 5
+[2026-12-20T19:34:38Z]   core
+[2026-12-20T19:34:40Z]   os
+[2026-12-20T19:34:40Z]   access
+[2026-12-20T19:34:40Z]   global
+[2026-12-20T19:34:40Z]   alloc
+[2026-12-20T19:34:40Z]   heap
+[2026-12-20T19:34:40Z]   std
+[2026-12-20T19:34:41Z]   accepted
+[2026-12-20T19:34:41Z]   std_lemmas
+[2026-12-20T19:34:42Z]   goal_lemmas
+[2026-12-20T19:34:42Z]   limits
+[2026-12-20T19:34:42Z]   base
+[2026-12-20T19:34:42Z]   encoding
+[2026-12-20T19:34:42Z]   pool
+[2026-12-20T19:34:42Z]   parallel
+[2026-12-20T19:34:42Z]   antt
+[2026-12-20T19:34:43Z]   stack
+[2026-12-20T19:34:43Z]   mir
+[2026-12-20T19:34:43Z]   memo
+[2026-12-20T19:34:43Z]   walk
+[2026-12-20T19:34:43Z]   types
+[2026-12-20T19:34:44Z]   foreign
+[2026-12-20T19:34:44Z]   layout
+[2026-12-20T19:34:44Z]   object
+[2026-12-20T19:34:44Z]   assembler
+[2026-12-20T19:34:44Z]   adapters
+[2026-12-20T19:34:44Z]   runtime
+[2026-12-20T19:34:45Z]   hosted
+[2026-12-20T19:34:45Z]   table_listings
+[2026-12-20T19:34:45Z]   table_linking
+[2026-12-20T19:34:45Z]   recipes
+[2026-12-20T19:34:45Z]   tables
+[2026-12-20T19:34:46Z]   x64_refinement
+[2026-12-20T19:34:46Z]   x64_backend
+[2026-12-20T19:34:46Z]   wide_run
+[2026-12-20T19:34:46Z]   machine
+[2026-12-20T19:34:46Z]   x64
+[2026-12-20T19:34:46Z]   x64_support
+[2026-12-20T19:34:46Z]   parts
+[2026-12-20T19:34:47Z]   x64_theory
+[2026-12-20T19:34:47Z]   x64_performs
+[2026-12-20T19:34:47Z]   x86_processor
+[2026-12-20T19:34:47Z]   assembler_theory
+[2026-12-20T19:34:47Z]   o3_interface
+[2026-12-20T19:34:47Z]   ids
+[2026-12-20T19:34:48Z]   wide_limits
+[2026-12-20T19:34:48Z]   mid
+[2026-12-20T19:34:48Z]   o3_graph
+[2026-12-20T19:34:48Z]   link
+[2026-12-20T19:34:48Z]   linux
+[2026-12-20T19:34:48Z]   runtime_theory
+[2026-12-20T19:34:48Z]   x64_linking
+[2026-12-20T19:34:49Z]   codegen
+[2026-12-20T19:34:49Z]   mir_library
+[2026-12-20T19:34:49Z]   beside
+[2026-12-20T19:34:49Z]   x64_routines
+[2026-12-20T19:34:50Z]   assembly_theory
+[2026-12-20T19:34:50Z]   x64_assembly
+[2026-12-20T19:34:50Z]   assembled
+[2026-12-20T19:34:50Z]   evidence
+[2026-12-20T19:34:50Z]   lanes
+[2026-12-20T19:34:51Z]   image_theory
+[2026-12-20T19:34:51Z]   x64_asm
+[2026-12-20T19:34:51Z]   x64_assemble_theory
+[2026-12-20T19:34:51Z]   o3_bytes
+[2026-12-20T19:34:51Z]   wide_low
+[2026-12-20T19:34:51Z]   wide_x64_low
+[2026-12-20T19:34:52Z]   cells_theory
+[2026-12-20T19:34:52Z]   x64_layout_theory
+[2026-12-20T19:34:52Z]   o3_emission
+[2026-12-20T19:34:52Z]   refusal
+[2026-12-20T19:34:52Z]   image
+[2026-12-20T19:34:52Z]   bits_theory
+[2026-12-20T19:34:52Z]   support
+[2026-12-20T19:34:53Z]   low_func
+[2026-12-20T19:34:53Z]   abi_theory
+[2026-12-20T19:34:53Z]   x64_encode
+[2026-12-20T19:34:53Z]   x64_assemble
+[2026-12-20T19:34:53Z]   ids_func
+[2026-12-20T19:34:53Z]   block_order
+[2026-12-20T19:34:54Z]   equation
+[2026-12-20T19:34:54Z]   alloc_theory
+[2026-12-20T19:34:54Z]   low_pairs
+[2026-12-20T19:34:54Z]   x64_convention
+[2026-12-20T19:34:54Z]   x64_machine
+[2026-12-20T19:34:54Z]   x64_layout
+[2026-12-20T19:34:55Z]   hooks
+[2026-12-20T19:34:55Z]   o3_emit
+[2026-12-20T19:34:55Z]   equation_func
+[2026-12-20T19:34:55Z]   register_alloc
+[2026-12-20T19:34:55Z]   lanes_theory
+[2026-12-20T19:34:55Z]   mid_func
+[2026-12-20T19:34:56Z]   mid_flow
+[2026-12-20T19:34:56Z]   simplify_theory
+[2026-12-20T19:34:56Z]   mid_pairs
+[2026-12-20T19:34:56Z]   check_rename
+[2026-12-20T19:34:56Z]   check_reshape
+[2026-12-20T19:34:57Z]   lower_build
+[2026-12-20T19:34:57Z]   lower_theory
+[2026-12-20T19:34:57Z]   lower_kit
+[2026-12-20T19:34:57Z]   lower_ops
+[2026-12-20T19:34:57Z]   walk_theory
+[2026-12-20T19:34:57Z]   walk_rules
+[2026-12-20T19:34:57Z]   expand_theory
+[2026-12-20T19:34:58Z]   shallow
+[2026-12-20T19:34:58Z]   expand
+[2026-12-20T19:34:58Z]   idle_theory
+[2026-12-20T19:34:58Z]   counted_theory
+[2026-12-20T19:34:58Z]   loops
+[2026-12-20T19:34:58Z]   selected
+[2026-12-20T19:34:59Z]   select_base
+[2026-12-20T19:34:59Z]   lower_wordwise
+[2026-12-20T19:34:59Z]   vector_theory
+[2026-12-20T19:34:59Z]   vector
+[2026-12-20T19:34:59Z]   packs_theory
+[2026-12-20T19:35:00Z]   versions_theory
+[2026-12-20T19:35:00Z]   pipeline_theory
+[2026-12-20T19:35:00Z]   simplify
+[2026-12-20T19:35:01Z]   tails
+[2026-12-20T19:35:01Z]   assumed
+[2026-12-20T19:35:01Z]   columns_theory
+[2026-12-20T19:35:01Z]   columns
+[2026-12-20T19:35:01Z]   check_alloc
+[2026-12-20T19:35:02Z]   share
+[2026-12-20T19:35:02Z]   x64_halves
+[2026-12-20T19:35:02Z]   x64_double_theory
+[2026-12-20T19:35:02Z]   x64_double
+[2026-12-20T19:35:02Z]   x64_select_theory
+[2026-12-20T19:35:03Z]   x64_select
+[2026-12-20T19:35:03Z]   o3_passes
+[2026-12-20T19:35:03Z]   o3_given
+[2026-12-20T19:35:03Z]   o3_pipeline
+[2026-12-20T19:35:04Z]   o3_refinement
+[2026-12-20T19:35:04Z]   o3_tracking
+[2026-12-20T19:35:04Z]   o3_rules
+[2026-12-20T19:35:04Z]   o3_lanes
+[2026-12-20T19:35:04Z]   o3_words
+[2026-12-20T19:35:05Z]   o3_homes
+[2026-12-20T19:35:05Z]   to_mid
+[2026-12-20T19:35:05Z]   fallback
+[2026-12-20T19:35:05Z]   o3
+[2026-12-20T19:35:05Z]   profile
+[2026-12-20T19:35:06Z]   o3_worker
+[2026-12-20T19:35:06Z]   flat_ir
+[2026-12-20T19:35:06Z]   flat_stages
+[2026-12-20T19:35:06Z]   flat_machine
+[2026-12-20T19:35:07Z]   flat_rules
+[2026-12-20T19:35:07Z]   flat_emission
+[2026-12-20T19:35:07Z]   flat_sweeping
+[2026-12-20T19:35:07Z]   specializer_rules
+[2026-12-20T19:35:07Z]   specializer_passes
+[2026-12-20T19:35:07Z]   resume
+[2026-12-20T19:35:08Z]   inlined
+[2026-12-20T19:35:08Z]   recursion_outcome
+[2026-12-20T19:35:08Z]   recurred
+[2026-12-20T19:35:08Z]   folded
+[2026-12-20T19:35:08Z]   static_loads
+[2026-12-20T19:35:08Z]   base_slices
+[2026-12-20T19:35:09Z]   specializer
+[2026-12-20T19:35:09Z]   flat
+[2026-12-20T19:35:10Z]   rewrite
+[2026-12-20T19:35:10Z]   apply
+[2026-12-20T19:35:10Z]   pruned
+[2026-12-20T19:35:10Z]   pruning
+[2026-12-20T19:35:10Z]   specialized
+[2026-12-20T19:35:11Z]   specializing
+[2026-12-20T19:35:11Z]   one_thread
+[2026-12-20T19:35:11Z]   rewrite_theory
+[2026-12-20T19:35:11Z]   plain_atomics
+[2026-12-20T19:35:12Z]   mir_optimizer
+[2026-12-20T19:35:12Z]   recursion
+[2026-12-20T19:35:12Z]   backend
+[2026-12-20T19:35:13Z]   objects
+[2026-12-20T19:35:13Z]   field_order
+[2026-12-20T19:35:13Z]   syntax
+[2026-12-20T19:35:13Z]   expansion
+[2026-12-20T19:35:14Z]   traits
+[2026-12-20T19:35:14Z]   resolve
+[2026-12-20T19:35:14Z]   link_versions
+[2026-12-20T19:35:15Z]   link_prune
+[2026-12-20T19:35:15Z]   file_header
+[2026-12-20T19:35:15Z]   compiler_source
+[2026-12-20T19:35:15Z]   sparse_file
+[2026-12-20T19:35:15Z]   body
+[2026-12-20T19:35:15Z]   known
+[2026-12-20T19:35:15Z]   borrowck
+[2026-12-20T19:35:16Z]   files
+[2026-12-20T19:35:16Z]   held
+[2026-12-20T19:35:16Z]   typeck
+[2026-12-20T19:35:16Z]   elaborate
+[2026-12-20T19:35:17Z]   engine
+[2026-12-20T19:35:17Z]   interpreter
+[2026-12-20T19:35:17Z]   lower
+[2026-12-20T19:35:17Z]   lang_items
+[2026-12-20T19:35:17Z]   driver
+[2026-12-20T19:35:18Z]   cli
+[2026-12-20T19:35:18Z]   quote
+[2026-12-20T19:35:18Z]   drafts
+[2026-12-20T19:35:19Z]   statements
+[2026-12-20T19:35:19Z]   goals
+[2026-12-20T19:35:19Z]   logic_hashes
+[2026-12-20T19:35:19Z]   known_logic
+[2026-12-20T19:35:19Z]   derivation
+[2026-12-20T19:35:20Z]   descriptions
+[2026-12-20T19:35:20Z]   levels
+[2026-12-20T19:35:20Z]   proof_terms
+[2026-12-20T19:35:21Z]   validation
+[2026-12-20T19:35:21Z]   prover
+[2026-12-20T19:35:21Z]   rattle
+[2026-12-20T19:35:29Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `runtime::fills::fill_all` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:29Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `tables::line::add_all` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `adapters::code::assemble` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `hosted::image::impl-Image::all_stubs` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `layout::table::impl-Table-a::instance#d2e178ebe203c94b` stays a call in `stack::machine::run#14bbc6871bb23c26` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::pack::check_after#1e4259475e806343` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::pack::check_after#2afc8e5966439dc8` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::pack::check_after#53541c31de183b8f` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::pack::check_after#82eda33ff4b70c4d` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::pack::check_after#919fe5da5cf2b4c2` stays a call in `mir::pending::impl-Pending-a::are_sound` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#2cc3d3aada782d4d` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:30Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `x64_backend::call::impl-Codegen-a::pass_each_word` and 74 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `mir::body::impl-Iterator-for-Body-a::next` stays a call in `x64_backend::statement::impl-Codegen-a::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `x64_backend::scopes::table::room_for` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `mir_library::mentions::add_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `mir_library::summary::impl-Counter::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:42Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:43Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:43Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:43Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `codegen::scopes::add_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:43Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:43Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:35:43Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `codegen::copies::later::asked_by` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:13Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:13Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:13Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:13Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:13Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `o3_homes::survey::control::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::body::impl-BodyBuf::push` stays a call in `resume::shift::with_exits` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `resume::labels::begin_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `resume::labels::begin_body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `resume::labels::begin_body` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:14Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:18Z] note: `assembler::assembler::impl-Assembler::emit` stays a call in `to_mid::shared::wrapper::assemble` and 12 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:18Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:18Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:18Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:18Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:18Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `to_mid::place::filled::sizes` and 6 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::body::impl-BodyBuf::push` stays a call in `plain_atomics::bodies::plain_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `plain_atomics::bodies::plain_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::body::impl-BodyBuf::push` stays a call in `static_loads::bodies::fold_body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `static_loads::bodies::fold_body` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `recursion::owed::impl-Walk-a::body` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `recursion::turn::impl-Turner-h-a::statements` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:22Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `pruning::emptying::check::body_selects` and 5 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:23Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `backend::fallbacks::add_called` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:26Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `specializing::offers::impl-Offers::add_hints` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `layout::table::impl-Table-a::instance#8eabe33528fbe47b` stays a call in `stack::machine::run#0077f5508e743f4f` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::body::impl-Iterator-for-Body-a::next` stays a call in `specializer::decode::assigned::impl-Machine-Body-a-for-Watch::start` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `specializer::policy::inlining::cost_of` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `specializer::decode::statements::faults` stays a call in `specializer::decode::statements::impl-Machine-Body-a-for-Reader-a::start` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `specializer::decode::statements::open_any_switch` stays a call in `specializer::decode::statements::read_statements` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:27Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `flat::from_mir::impl-Reader::body` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:28Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:28Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:28Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:28Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:28Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `objects::kept::impl-Kept::add` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::body::impl-Iterator-for-Body-a::next` stays a call in `mir_optimizer::passes::devirtualize::devirtualize` and 15 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `mir_optimizer::passes::control::impl-Control-b::body` and 7 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `mir_optimizer::checks::frame::body_room` and 59 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `mir_optimizer::passes::specialize::specialize#9f51ce0252398179` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir_optimizer::passes::control::impl-Control-b::body` stays a call in `stack::machine::run#1da87f7e69f5ddb7` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:34Z] note: `mir_optimizer::passes::propagate::bodies::impl-Propagator::branch` stays a call in `mir_optimizer::passes::propagate::bodies::impl-Machine-Body-b-for-Propagation-x-t::start` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::body::impl-BodyBuf::push` stays a call in `lower::emitter::impl-Emitter-a-f-e::finish` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `lower::openings::impl-Rewriter::run` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `lower::built_in::call_pointer` and 3 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `lower::built_in::impl-Context-a::built_ins_in` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:37Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `lower::built_in::call_pointer` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `interpreter::denotation::expressions::impl-Evaluator::binary` stays a call in `interpreter::machine::impl-Machine-a::run_to_end` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `interpreter::denotation::frame::impl-Frame-a::next_statement` stays a call in `interpreter::machine::impl-Machine-a::run_to_end` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `core::iter::iterator::Iterator::nth#c06c04ac85725a00` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:38Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `interpreter::machine::freeze::repeat_last` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::emit::impl-Emitter::op` stays a call in `elaborate::emit::nesting::impl-Emitter::statements` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_control` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_guard` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_lending` stays a call in `elaborate::walk::functions::impl-Walk-a::function` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_matching` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_operand` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_place` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:44Z] note: `elaborate::walk::task::impl-Walk-a::perform_statement` stays a call in `elaborate::walk::functions::impl-Walk-a::function` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:58Z] note: `mir::constant::impl-Iterator-for-Constants-a::next` stays a call in `goals::tables::impl-Plan-a::reading` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:58Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:58Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:58Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:58Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:36:58Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `goals::mentions::has_wide_word` and 4 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:02Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `rattle::assembly::check_references` and 2 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::read` stays a call in `driver::back::mentions::add_of_body` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `driver::passes::locations::in_words` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:05Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `driver::passes::locations::in_words` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:10Z] note: `syntax::view::items::impl-Item-a::kind` stays a call in `statements::stating::summarize` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::body::impl-BodyBuf::push` stays a call in `prover::verdict::assuming::add_stand_ins` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-FunctionRef-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-GenericArg::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Operand::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Place-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-Rvalue-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::rvalue::impl-crate-pack-Pack-a-for-VectorOp-a::write` stays a call in `prover::link::stubs::stub_of` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::ty::impl-crate-pack-Pack-a-for-IntTy::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:11Z] note: `mir::ty::impl-crate-pack-Pack-a-for-Ty::write` stays a call in `mir::list::impl-Pack-a-for-List-a-T::write#98285b84fb25789a` and 1 more (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:18Z] note: `mir::body::impl-crate-pack-Pack-a-for-Statement-a::read` stays a call in `proof_terms::resources::hands::impl-Builder-a::finish_hand` (the MIR optimizer: it recurses, or is too large for this call)
+[2026-12-20T19:37:22Z] Stages 4 and 5 are equal. The compiler is build/rattle, and no theorem covers it.
+[2026-12-20T19:37:22Z] f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+[2026-12-20T19:37:22Z] [exit_code=0]
+[2026-12-20T19:37:22Z] BOOTSTRAP_EXIT_CODE=0
+[2026-12-20T19:37:22Z] $ cd /vol/rattle/rattle && echo hello | bazel run //tests/programs/cat
+[2026-12-20T19:37:23Z] 2026/12/20 19:37:23 Downloading https://releases.bazel.build/9.3.1/release/bazel-9.3.1-linux-x86_64...
+[2026-12-20T19:37:23Z] 2026/12/20 19:37:23 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
+[2026-12-20T19:37:23Z] $TEST_TMPDIR defined, some defaults will be overridden
+[2026-12-20T19:37:23Z] Extracting Bazel installation...
+[2026-12-20T19:37:25Z] Starting local Bazel server (9.3.1) and connecting to it...
+[2026-12-20T19:37:27Z] Computing main repo mapping: 
+[2026-12-20T19:37:28Z] Computing main repo mapping: 
+[2026-12-20T19:37:29Z] Computing main repo mapping: 
+[2026-12-20T19:37:30Z] Computing main repo mapping: 
+[2026-12-20T19:37:31Z] Computing main repo mapping: 
+[2026-12-20T19:37:33Z] Computing main repo mapping: 
+[2026-12-20T19:37:45Z] Computing main repo mapping: 
+[2026-12-20T19:37:47Z] Loading: 
+[2026-12-20T19:37:47Z] Loading: 1 packages loaded
+[2026-12-20T19:37:48Z] Loading: 1 packages loaded
+[2026-12-20T19:37:48Z]     currently loading: tests/programs/cat
+[2026-12-20T19:37:49Z] Loading: 1 packages loaded
+[2026-12-20T19:37:49Z]     currently loading: tests/programs/cat
+[2026-12-20T19:37:56Z] Loading: 1 packages loaded
+[2026-12-20T19:37:56Z]     currently loading: tests/programs/cat
+[2026-12-20T19:37:57Z] Analyzing: target //tests/programs/cat:cat (2 packages loaded)
+[2026-12-20T19:37:57Z] Analyzing: target //tests/programs/cat:cat (6 packages loaded, 6 targets configured)
+[2026-12-20T19:37:57Z] Analyzing: target //tests/programs/cat:cat (6 packages loaded, 6 targets configured)
+[2026-12-20T19:37:57Z] 
+[2026-12-20T19:37:58Z] Analyzing: target //tests/programs/cat:cat (54 packages loaded, 4502 targets configured)
+[2026-12-20T19:37:58Z] 
+[2026-12-20T19:38:00Z] Analyzing: target //tests/programs/cat:cat (54 packages loaded, 4502 targets configured)
+[2026-12-20T19:38:00Z] 
+[2026-12-20T19:38:01Z] Analyzing: target //tests/programs/cat:cat (54 packages loaded, 4502 targets configured)
+[2026-12-20T19:38:01Z] 
+[2026-12-20T19:38:02Z] Analyzing: target //tests/programs/cat:cat (57 packages loaded, 4504 targets configured)
+[2026-12-20T19:38:02Z] 
+[2026-12-20T19:38:03Z] Analyzing: target //tests/programs/cat:cat (108 packages loaded, 4504 targets configured)
+[2026-12-20T19:38:03Z] 
+[2026-12-20T19:38:04Z] Analyzing: target //tests/programs/cat:cat (110 packages loaded, 4504 targets configured)
+[2026-12-20T19:38:04Z] 
+[2026-12-20T19:38:05Z] Analyzing: target //tests/programs/cat:cat (110 packages loaded, 4504 targets configured)
+[2026-12-20T19:38:05Z] 
+[2026-12-20T19:38:06Z] Analyzing: target //tests/programs/cat:cat (128 packages loaded, 4965 targets configured)
+[2026-12-20T19:38:06Z] 
+[2026-12-20T19:38:07Z] Analyzing: target //tests/programs/cat:cat (159 packages loaded, 7705 targets configured)
+[2026-12-20T19:38:07Z] 
+[2026-12-20T19:38:09Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:09Z] 
+[2026-12-20T19:38:10Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:10Z] 
+[2026-12-20T19:38:11Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:11Z] 
+[2026-12-20T19:38:12Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:12Z] 
+[2026-12-20T19:38:13Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:13Z] 
+[2026-12-20T19:38:21Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:21Z] 
+[2026-12-20T19:38:22Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:22Z] 
+[2026-12-20T19:38:23Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:23Z] 
+[2026-12-20T19:38:24Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:24Z] 
+[2026-12-20T19:38:26Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:26Z] 
+[2026-12-20T19:38:30Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:30Z] 
+[2026-12-20T19:38:31Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:31Z] 
+[2026-12-20T19:38:32Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:32Z] 
+[2026-12-20T19:38:35Z] Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7872 targets configured)
+[2026-12-20T19:38:35Z] 
+[2026-12-20T19:38:36Z] INFO: Analyzed target //tests/programs/cat:cat (174 packages loaded, 8148 targets configured).
+[2026-12-20T19:38:36Z] [1 / 58] [Prepa] Creating source manifest for //tests/programs/cat:cat ... (2 actions, 0 running)
+[2026-12-20T19:38:39Z] [1 / 59] Writing repo mapping manifest for //tests/programs/cat:cat; 1s local ... (2 actions running)
+[2026-12-20T19:38:42Z] [3 / 59] [Prepa] Creating runfiles tree bazel-out/k8-fastbuild/bin/tests/programs/cat/cat.runfiles
+[2026-12-20T19:38:42Z] [3 / 59] Creating runfiles tree bazel-out/k8-fastbuild/bin/tests/programs/cat/cat.runfiles; 0s local
+[2026-12-20T19:38:44Z] [4 / 59] [Prepa] Executing genrule //:bootstrapped
+[2026-12-20T19:38:45Z] ERROR: /__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/rattle/BUILD.bazel:5:8: Executing genrule //:bootstrapped failed: (Exit 1): bash failed: error executing Genrule command (from genrule rule target //:bootstrapped) /bin/bash -c 'source external/bazel_tools/tools/genrule/genrule-setup.sh; cp build/rattle bazel-out/k8-fastbuild/bin/rattle'
+[2026-12-20T19:38:45Z] 
+[2026-12-20T19:38:45Z] Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+[2026-12-20T19:38:45Z] src/main/tools/linux-sandbox-pid1.cc:492: "mount /sys": Operation not permitted
+[2026-12-20T19:38:45Z] [5 / 59] checking cached actions
+[2026-12-20T19:38:45Z] ERROR: /__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/rattle/bazel/BUILD.bazel:36:6: Action bazel/compiler_logic.hashes failed: (Exit 1): bash failed: error executing Action command (from logic rule target //bazel:compiler_logic) /bin/bash -c ... (remaining 1 argument skipped)
+[2026-12-20T19:38:45Z] 
+[2026-12-20T19:38:45Z] Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+[2026-12-20T19:38:45Z] src/main/tools/linux-sandbox-pid1.cc:492: "mount /sys": Operation not permitted
+[2026-12-20T19:38:46Z] INFO: Found 1 target...
+[2026-12-20T19:38:46Z] Target //tests/programs/cat:cat failed to build
+[2026-12-20T19:38:46Z] Use --verbose_failures to see the command lines of failed build steps.
+[2026-12-20T19:38:46Z] INFO: Elapsed time: 82.524s, Critical Path: 6.30s
+[2026-12-20T19:38:46Z] INFO: 6 processes: 6 internal.
+[2026-12-20T19:38:46Z] ERROR: Build did NOT complete successfully
+[2026-12-20T19:38:46Z] ERROR: Build failed. Not running target
+[2026-12-20T19:38:46Z] [exit_code=1]
+[2026-12-20T19:38:46Z] CAT_EXAMPLE_EXIT_CODE=1

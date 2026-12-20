@@ -1,0 +1,57 @@
+[
+  {
+    "fault": "drop_reservations",
+    "feature": "mut_drop_reservations",
+    "gate": "gate_a_rust",
+    "check_type": "tests",
+    "exit_code": 101,
+    "result": "tests_failed",
+    "reason": "Frozen Gate A test suite caught fault drop_reservations (exit code 101).",
+    "log_file": "logs/mutations/gate_a_drop_reservations.log"
+  }
+,
+  {
+    "fault": "strict_lt_instead_of_le",
+    "feature": "mut_strict_lt",
+    "gate": "gate_a_rust",
+    "check_type": "tests",
+    "exit_code": 101,
+    "result": "tests_failed",
+    "reason": "Frozen Gate A test suite caught fault strict_lt_instead_of_le (exit code 101).",
+    "log_file": "logs/mutations/gate_a_strict_lt_instead_of_le.log"
+  }
+,
+  {
+    "fault": "omit_reservation_on_accept",
+    "feature": "mut_omit_reservation",
+    "gate": "gate_a_rust",
+    "check_type": "tests",
+    "exit_code": 101,
+    "result": "tests_failed",
+    "reason": "Frozen Gate A test suite caught fault omit_reservation_on_accept (exit code 101).",
+    "log_file": "logs/mutations/gate_a_omit_reservation_on_accept.log"
+  }
+,
+  {
+    "fault": "accept_unauthorized_policy",
+    "feature": "mut_accept_unauthorized_policy",
+    "gate": "gate_a_rust",
+    "check_type": "tests",
+    "exit_code": 101,
+    "result": "tests_failed",
+    "reason": "Frozen Gate A test suite caught fault accept_unauthorized_policy (exit code 101).",
+    "log_file": "logs/mutations/gate_a_accept_unauthorized_policy.log"
+  }
+,
+  {
+    "fault": "previous_policy_at_noon",
+    "feature": "mut_previous_policy_at_noon",
+    "gate": "gate_a_rust",
+    "check_type": "tests",
+    "exit_code": 101,
+    "result": "tests_failed",
+    "reason": "Frozen Gate A test suite caught fault previous_policy_at_noon (exit code 101).",
+    "log_file": "logs/mutations/gate_a_previous_policy_at_noon.log"
+  }
+
+]

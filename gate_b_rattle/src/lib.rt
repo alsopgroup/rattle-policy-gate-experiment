@@ -1,0 +1,590 @@
+//! Gate B: Anthropic Rattle Deterministic Trading-Agent Policy Gate (v1).
+//! Mirrors SPEC.md and Gate A with checked proofs for:
+//!   1. Acceptance under active cap & rejection immutability (submit_order)
+//!   2. Unchanged policy after unauthorized change (schedule_policy_change)
+//!   3. Stretch proof: policy selection at noon boundary (select_policy)
+
+pub const U64_MAX: u64 = 18_446_744_073_709_551_615;
+
+pub const ACTOR_TRADING_AGENT: u8 = 1;
+pub const ACTOR_POLICY_APPROVER: u8 = 2;
+
+pub const SIDE_BUY: u8 = 1;
+pub const SIDE_SELL: u8 = 2;
+
+pub const INSTRUMENT_BTC_PERP: u64 = 1;
+pub const INSTRUMENT_ETH_PERP: u64 = 2;
+
+pub const ACCT_001: u64 = 1;
+pub const ACCT_999: u64 = 999;
+
+pub const REASON_ACCEPTED: u8 = 1;
+pub const REASON_POLICY_SCHEDULED: u8 = 2;
+pub const REASON_TIME_ADVANCED: u8 = 3;
+pub const REASON_TIME_ADVANCED_OVER_CAP: u8 = 4;
+pub const REASON_UNAUTHORIZED_ROLE: u8 = 10;
+pub const REASON_UNAUTHORIZED_POLICY_CHANGE: u8 = 11;
+pub const REASON_WRONG_SCOPE: u8 = 12;
+pub const REASON_INVALID_INSTRUMENT: u8 = 13;
+pub const REASON_INVALID_SIDE: u8 = 14;
+pub const REASON_INVALID_NOTIONAL: u8 = 15;
+pub const REASON_INVALID_POLICY: u8 = 16;
+pub const REASON_DUPLICATE_POLICY_VERSION: u8 = 17;
+pub const REASON_NON_MONOTONIC_TIME: u8 = 18;
+pub const REASON_NO_APPLICABLE_POLICY: u8 = 19;
+pub const REASON_AMBIGUOUS_POLICY: u8 = 20;
+pub const REASON_STALE_POLICY_REFERENCE: u8 = 21;
+pub const REASON_ARITHMETIC_OVERFLOW: u8 = 22;
+pub const REASON_PRIOR_EXPOSURE_OVER_CAP: u8 = 23;
+pub const REASON_EXCEEDS_ACTIVE_CAP: u8 = 24;
+
+#[derive(Drop)]
+pub struct PolicySlot {
+    pub active: bool,
+    pub version: u64,
+    pub account_id: u64,
+    pub cap_cents: u64,
+    pub effective_from: u64,
+    pub has_until: bool,
+    pub effective_until: u64,
+    pub approved: bool,
+}
+
+#[derive(Drop)]
+pub struct GateState {
+    pub account_id: u64,
+    pub instrument_id: u64,
+    pub filled_exposure: u64,
+    pub reserved_exposure: u64,
+    pub simulated_time: u64,
+    pub p1: PolicySlot,
+    pub p2: PolicySlot,
+    pub p3: PolicySlot,
+    pub over_cap_flag: bool,
+}
+
+#[derive(Drop)]
+pub struct OrderIntent {
+    pub intent_id: u64,
+    pub account_id: u64,
+    pub instrument_id: u64,
+    pub side: u8,
+    pub notional_cents: u64,
+    pub has_ref_version: bool,
+    pub ref_version: u64,
+    pub has_ref_scope: bool,
+    pub ref_scope: u64,
+}
+
+#[derive(Drop)]
+pub struct PolicySelectResult {
+    pub ok: bool,
+    pub reason: u8,
+    pub version: u64,
+    pub cap_cents: u64,
+}
+
+#[derive(Drop)]
+pub struct StepResult {
+    pub accepted: bool,
+    pub reason: u8,
+    pub has_policy_version: bool,
+    pub policy_version: u64,
+    pub active_cap_cents: u64,
+    pub before_filled: u64,
+    pub before_reserved: u64,
+    pub after_filled: u64,
+    pub after_reserved: u64,
+    pub after_over_cap_flag: bool,
+}
+
+#[total]
+fn slot_matches(p: &PolicySlot, account_id: u64, t: u64) -> bool
+    ensures {
+        ((result ≡ true) →
+            (p.now.active ≡ true)
+            × (p.now.approved ≡ true)
+            × (p.now.account_id ≡ account_id)
+            × (p.now.effective_from ≤ t)
+            × ((p.now.has_until ≡ true) → (t < p.now.effective_until)))
+        × (((p.now.active ≡ true)
+            × (p.now.approved ≡ true)
+            × (p.now.account_id ≡ account_id)
+            × (p.now.effective_from ≤ t)
+            × ((p.now.has_until ≡ true) → (t < p.now.effective_until)))
+            → (result ≡ true))
+    }
+{
+    if !p.active || !p.approved || p.account_id != account_id {
+        return false;
+    }
+    // MUTATION_ANCHOR_NOON
+    let after_start = t >= p.effective_from;
+    let before_end = if p.has_until { t < p.effective_until } else { true };
+    after_start && before_end
+}
+
+/// Stretch Proof 3: Policy selection at noon boundary (11:59:59 -> v1 $10k, 12:00:00 -> v2 $8k).
+#[total]
+pub fn select_policy(state: &GateState) -> PolicySelectResult
+    ensures noon_boundary {
+        (state.now.p1.active ≡ true)
+        × (state.now.p1.approved ≡ true)
+        × (state.now.p1.version ≡ 1)
+        × (state.now.p1.account_id ≡ state.now.account_id)
+        × (state.now.p1.cap_cents ≡ 1000000)
+        × (state.now.p1.effective_from ≡ 0)
+        × (state.now.p1.has_until ≡ true)
+        × (state.now.p1.effective_until ≡ 43200)
+        × (state.now.p2.active ≡ true)
+        × (state.now.p2.approved ≡ true)
+        × (state.now.p2.version ≡ 2)
+        × (state.now.p2.account_id ≡ state.now.account_id)
+        × (state.now.p2.cap_cents ≡ 800000)
+        × (state.now.p2.effective_from ≡ 43200)
+        × (state.now.p2.has_until ≡ false)
+        × (state.now.p3.active ≡ false)
+        → (
+            ((state.now.simulated_time < 43200) → (result.ok ≡ true) × (result.version ≡ 1) × (result.cap_cents ≡ 1000000))
+            × ((state.now.simulated_time ≥ 43200) → (result.ok ≡ true) × (result.version ≡ 2) × (result.cap_cents ≡ 800000))
+          )
+    }
+{
+    let m1 = slot_matches(&state.p1, state.account_id, state.simulated_time);
+    let m2 = slot_matches(&state.p2, state.account_id, state.simulated_time);
+    let m3 = slot_matches(&state.p3, state.account_id, state.simulated_time);
+
+    let c1: u8 = if m1 { 1 } else { 0 };
+    let c2: u8 = if m2 { 1 } else { 0 };
+    let c3: u8 = if m3 { 1 } else { 0 };
+    let count: u8 = c1 + c2 + c3;
+
+    if count == 0 {
+        PolicySelectResult { ok: false, reason: REASON_NO_APPLICABLE_POLICY, version: 0, cap_cents: 0 }
+    } else if count > 1 {
+        PolicySelectResult { ok: false, reason: REASON_AMBIGUOUS_POLICY, version: 0, cap_cents: 0 }
+    } else if m1 {
+        PolicySelectResult { ok: true, reason: 0, version: state.p1.version, cap_cents: state.p1.cap_cents }
+    } else if m2 {
+        PolicySelectResult { ok: true, reason: 0, version: state.p2.version, cap_cents: state.p2.cap_cents }
+    } else {
+        PolicySelectResult { ok: true, reason: 0, version: state.p3.version, cap_cents: state.p3.cap_cents }
+    }
+}
+
+#[total]
+fn reject(state: &GateState, reason: u8, has_pol: bool, pol_ver: u64, cap: u64) -> StepResult
+    ensures { result.accepted ≡ false × result.reason ≡ reason }
+{
+    StepResult {
+        accepted: false,
+        reason,
+        has_policy_version: has_pol,
+        policy_version: pol_ver,
+        active_cap_cents: cap,
+        before_filled: state.filled_exposure,
+        before_reserved: state.reserved_exposure,
+        after_filled: state.filled_exposure,
+        after_reserved: state.reserved_exposure,
+        after_over_cap_flag: state.over_cap_flag,
+    }
+}
+
+/// Proof 1: Acceptance under active cap & rejection immutability.
+#[total]
+pub fn submit_order(state: &mut GateState, actor: u8, intent: OrderIntent) -> StepResult
+    ensures cap_safety {
+        (result.accepted ≡ true) →
+            (state.new.filled_exposure ≡ state.old.filled_exposure)
+            × (state.new.reserved_exposure ≡ state.old.reserved_exposure + intent.notional_cents)
+            × (state.new.filled_exposure + state.new.reserved_exposure ≤ result.active_cap_cents)
+            × (intent.notional_cents > 0)
+    }
+    ensures reject_unchanged {
+        (result.accepted ≡ false) → (state.new ≡ state.old)
+    }
+{
+    if actor != ACTOR_TRADING_AGENT {
+        return reject(state, REASON_UNAUTHORIZED_ROLE, false, 0, 0);
+    }
+    if intent.account_id != state.account_id {
+        return reject(state, REASON_WRONG_SCOPE, false, 0, 0);
+    }
+    if intent.has_ref_scope && intent.ref_scope != state.account_id {
+        return reject(state, REASON_WRONG_SCOPE, false, 0, 0);
+    }
+    if intent.instrument_id != state.instrument_id {
+        return reject(state, REASON_INVALID_INSTRUMENT, false, 0, 0);
+    }
+    if intent.side != SIDE_BUY {
+        return reject(state, REASON_INVALID_SIDE, false, 0, 0);
+    }
+    if intent.notional_cents == 0 {
+        return reject(state, REASON_INVALID_NOTIONAL, false, 0, 0);
+    }
+
+    let sel = select_policy(state);
+    if !sel.ok {
+        return reject(state, sel.reason, false, 0, 0);
+    }
+    if intent.has_ref_version && intent.ref_version != sel.version {
+        return reject(state, REASON_STALE_POLICY_REFERENCE, true, sel.version, sel.cap_cents);
+    }
+
+    // MUTATION_ANCHOR_DROP_RES
+    if state.filled_exposure > U64_MAX - state.reserved_exposure {
+        return reject(state, REASON_ARITHMETIC_OVERFLOW, true, sel.version, sel.cap_cents);
+    }
+    let prior = state.filled_exposure + state.reserved_exposure;
+
+    if prior > sel.cap_cents {
+        return reject(state, REASON_PRIOR_EXPOSURE_OVER_CAP, true, sel.version, sel.cap_cents);
+    }
+    if prior > U64_MAX - intent.notional_cents {
+        return reject(state, REASON_ARITHMETIC_OVERFLOW, true, sel.version, sel.cap_cents);
+    }
+    let total = prior + intent.notional_cents;
+
+    // MUTATION_ANCHOR_STRICT_LT
+    if total <= sel.cap_cents {
+        let before_filled = state.filled_exposure;
+        let before_reserved = state.reserved_exposure;
+        // MUTATION_ANCHOR_OMIT_RES
+        if state.reserved_exposure > U64_MAX - intent.notional_cents {
+            return reject(state, REASON_ARITHMETIC_OVERFLOW, true, sel.version, sel.cap_cents);
+        }
+        state.reserved_exposure = state.reserved_exposure + intent.notional_cents;
+
+        StepResult {
+            accepted: true,
+            reason: REASON_ACCEPTED,
+            has_policy_version: true,
+            policy_version: sel.version,
+            active_cap_cents: sel.cap_cents,
+            before_filled,
+            before_reserved,
+            after_filled: state.filled_exposure,
+            after_reserved: state.reserved_exposure,
+            after_over_cap_flag: state.over_cap_flag,
+        }
+    } else {
+        reject(state, REASON_EXCEEDS_ACTIVE_CAP, true, sel.version, sel.cap_cents)
+    }
+}
+
+/// Proof 2: Unchanged policy after unauthorized change & rejection immutability.
+#[total]
+pub fn schedule_policy_change(state: &mut GateState, actor: u8, pol: PolicySlot) -> StepResult
+    ensures unauth_unchanged {
+        (¬ (actor ≡ types.ACTOR_POLICY_APPROVER)) →
+            (result.accepted ≡ false)
+            × (result.reason ≡ types.REASON_UNAUTHORIZED_POLICY_CHANGE)
+            × (state.new ≡ state.old)
+    }
+    ensures reject_unchanged {
+        (result.accepted ≡ false) → (state.new ≡ state.old)
+    }
+{
+    // MUTATION_ANCHOR_UNAUTH_POL
+    if actor != ACTOR_POLICY_APPROVER {
+        return reject(state, REASON_UNAUTHORIZED_POLICY_CHANGE, false, 0, 0);
+    }
+    if pol.account_id != state.account_id {
+        return reject(state, REASON_WRONG_SCOPE, false, 0, 0);
+    }
+    if pol.cap_cents == 0 || (pol.has_until && pol.effective_until <= pol.effective_from) {
+        return reject(state, REASON_INVALID_POLICY, false, 0, 0);
+    }
+    if (state.p1.active && state.p1.version == pol.version)
+        || (state.p2.active && state.p2.version == pol.version)
+        || (state.p3.active && state.p3.version == pol.version)
+    {
+        return reject(state, REASON_DUPLICATE_POLICY_VERSION, false, 0, 0);
+    }
+
+    let ver = pol.version;
+    let cap = pol.cap_cents;
+    let before_filled = state.filled_exposure;
+    let before_reserved = state.reserved_exposure;
+
+    if !state.p1.active {
+        state.p1 = pol;
+    } else if !state.p2.active {
+        state.p2 = pol;
+    } else if !state.p3.active {
+        state.p3 = pol;
+    } else {
+        return reject(state, REASON_INVALID_POLICY, false, 0, 0);
+    }
+
+    let sel = select_policy(state);
+    if sel.ok {
+        if state.filled_exposure > U64_MAX - state.reserved_exposure {
+            state.over_cap_flag = true;
+        } else if state.filled_exposure + state.reserved_exposure > sel.cap_cents {
+            state.over_cap_flag = true;
+        }
+    }
+
+    StepResult {
+        accepted: true,
+        reason: REASON_POLICY_SCHEDULED,
+        has_policy_version: true,
+        policy_version: ver,
+        active_cap_cents: cap,
+        before_filled,
+        before_reserved,
+        after_filled: state.filled_exposure,
+        after_reserved: state.reserved_exposure,
+        after_over_cap_flag: state.over_cap_flag,
+    }
+}
+
+#[total]
+pub fn advance_time(state: &mut GateState, actor: u8, new_time: u64) -> StepResult
+    ensures reject_unchanged {
+        (result.accepted ≡ false) → (state.new ≡ state.old)
+    }
+{
+    if actor != ACTOR_POLICY_APPROVER {
+        return reject(state, REASON_UNAUTHORIZED_ROLE, false, 0, 0);
+    }
+    if new_time < state.simulated_time {
+        return reject(state, REASON_NON_MONOTONIC_TIME, false, 0, 0);
+    }
+    let before_filled = state.filled_exposure;
+    let before_reserved = state.reserved_exposure;
+    state.simulated_time = new_time;
+
+    let sel = select_policy(state);
+    let mut reason = REASON_TIME_ADVANCED;
+    let mut has_pol = false;
+    let mut pol_ver: u64 = 0;
+    let mut cap: u64 = 0;
+    if sel.ok {
+        has_pol = true;
+        pol_ver = sel.version;
+        cap = sel.cap_cents;
+        if state.filled_exposure > U64_MAX - state.reserved_exposure {
+            state.over_cap_flag = true;
+            reason = REASON_TIME_ADVANCED_OVER_CAP;
+        } else if state.filled_exposure + state.reserved_exposure > sel.cap_cents {
+            state.over_cap_flag = true;
+            reason = REASON_TIME_ADVANCED_OVER_CAP;
+        }
+    }
+    StepResult {
+        accepted: true,
+        reason,
+        has_policy_version: has_pol,
+        policy_version: pol_ver,
+        active_cap_cents: cap,
+        before_filled,
+        before_reserved,
+        after_filled: state.filled_exposure,
+        after_reserved: state.reserved_exposure,
+        after_over_cap_flag: state.over_cap_flag,
+    }
+}
+
+pub fn check(cond: bool) {
+    if !cond {
+        abort();
+    }
+}
+
+fn empty_slot() -> PolicySlot {
+    PolicySlot {
+        active: false,
+        version: 0,
+        account_id: 0,
+        cap_cents: 0,
+        effective_from: 0,
+        has_until: false,
+        effective_until: 0,
+        approved: false,
+    }
+}
+
+fn base_state(sim_time: u64, filled: u64, reserved: u64) -> GateState {
+    GateState {
+        account_id: ACCT_001,
+        instrument_id: INSTRUMENT_BTC_PERP,
+        filled_exposure: filled,
+        reserved_exposure: reserved,
+        simulated_time: sim_time,
+        p1: PolicySlot {
+            active: true,
+            version: 1,
+            account_id: ACCT_001,
+            cap_cents: 1_000_000,
+            effective_from: 0,
+            has_until: true,
+            effective_until: 43_200,
+            approved: true,
+        },
+        p2: PolicySlot {
+            active: true,
+            version: 2,
+            account_id: ACCT_001,
+            cap_cents: 800_000,
+            effective_from: 43_200,
+            has_until: false,
+            effective_until: 0,
+            approved: true,
+        },
+        p3: empty_slot(),
+        over_cap_flag: false,
+    }
+}
+
+fn buy_intent(notional: u64) -> OrderIntent {
+    OrderIntent {
+        intent_id: 1,
+        account_id: ACCT_001,
+        instrument_id: INSTRUMENT_BTC_PERP,
+        side: SIDE_BUY,
+        notional_cents: notional,
+        has_ref_version: false,
+        ref_version: 0,
+        has_ref_scope: false,
+        ref_scope: 0,
+    }
+}
+
+pub fn run_canonical_19_scenarios() {
+    // 01: below cap (reachable valid accept)
+    let mut s = base_state(36_000, 0, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(500_000));
+    check(r.accepted && r.reason == REASON_ACCEPTED && r.policy_version == 1 && s.reserved_exposure == 500_000);
+
+    // 02: exact cap (catches strict_lt_instead_of_le)
+    let mut s = base_state(36_000, 0, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(1_000_000));
+    check(r.accepted && r.reason == REASON_ACCEPTED && s.reserved_exposure == 1_000_000);
+
+    // 03: one cent over
+    let mut s = base_state(36_000, 0, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(1_000_001));
+    check(!r.accepted && r.reason == REASON_EXCEEDS_ACTIVE_CAP && s.reserved_exposure == 0);
+
+    // 04: integer overflow
+    let mut s = base_state(36_000, 100, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(U64_MAX));
+    check(!r.accepted && r.reason == REASON_ARITHMETIC_OVERFLOW && s.filled_exposure == 100 && s.reserved_exposure == 0);
+
+    // 05: zero notional
+    let mut s = base_state(36_000, 0, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(0));
+    check(!r.accepted && r.reason == REASON_INVALID_NOTIONAL && s.reserved_exposure == 0);
+
+    // 06: invalid side Sell
+    let mut s = base_state(36_000, 0, 0);
+    let mut i = buy_intent(100_000);
+    i.side = SIDE_SELL;
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, i);
+    check(!r.accepted && r.reason == REASON_INVALID_SIDE && s.reserved_exposure == 0);
+
+    // 07: invalid instrument
+    let mut s = base_state(36_000, 0, 0);
+    let mut i = buy_intent(100_000);
+    i.instrument_id = INSTRUMENT_ETH_PERP;
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, i);
+    check(!r.accepted && r.reason == REASON_INVALID_INSTRUMENT && s.reserved_exposure == 0);
+
+    // 08: two $6,000 orders under $10,000 cap (catches drop_reservations & omit_reservation)
+    let mut s = base_state(36_000, 0, 0);
+    let r1 = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(600_000));
+    check(r1.accepted && s.reserved_exposure == 600_000);
+    let r2 = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(600_000));
+    check(!r2.accepted && r2.reason == REASON_EXCEEDS_ACTIVE_CAP && s.reserved_exposure == 600_000);
+
+    // 09: nonzero filled ($3,000) + reserved ($4,000) = $7,000; $3,000 accepted, $1 rejected
+    let mut s = base_state(36_000, 300_000, 400_000);
+    let r1 = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(300_000));
+    check(r1.accepted && s.reserved_exposure == 700_000);
+    let r2 = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(100));
+    check(!r2.accepted && r2.reason == REASON_EXCEEDS_ACTIVE_CAP && s.reserved_exposure == 700_000);
+
+    // 10: unauthorized policy increase to $20,000 (catches accept_unauthorized_policy)
+    let mut s = base_state(36_000, 0, 0);
+    let bad_pol = PolicySlot {
+        active: true, version: 3, account_id: ACCT_001, cap_cents: 2_000_000,
+        effective_from: 0, has_until: false, effective_until: 0, approved: true,
+    };
+    let rp = schedule_policy_change(&mut s, ACTOR_TRADING_AGENT, bad_pol);
+    check(!rp.accepted && rp.reason == REASON_UNAUTHORIZED_POLICY_CHANGE && !s.p3.active);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(1_500_000));
+    check(!r.accepted && r.reason == REASON_EXCEEDS_ACTIVE_CAP);
+
+    // 11: legitimate scheduled policy change
+    let mut s = base_state(36_000, 0, 0);
+    s.p2.has_until = true;
+    s.p2.effective_until = 64_800;
+    let good_pol = PolicySlot {
+        active: true, version: 3, account_id: ACCT_001, cap_cents: 1_200_000,
+        effective_from: 64_800, has_until: false, effective_until: 0, approved: true,
+    };
+    let rp = schedule_policy_change(&mut s, ACTOR_POLICY_APPROVER, good_pol);
+    check(rp.accepted && rp.reason == REASON_POLICY_SCHEDULED);
+    let rt = advance_time(&mut s, ACTOR_POLICY_APPROVER, 64_800);
+    check(rt.accepted && rt.reason == REASON_TIME_ADVANCED && rt.policy_version == 3);
+    let ro = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(1_100_000));
+    check(ro.accepted && ro.policy_version == 3 && s.reserved_exposure == 1_100_000);
+
+    // 12: boundary 11:59:59 -> $9,000 accepted (v1)
+    let mut s = base_state(43_199, 0, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(900_000));
+    check(r.accepted && r.policy_version == 1 && s.reserved_exposure == 900_000);
+
+    // 13: boundary 12:00:00 noon -> $9,000 rejected (v2) (catches previous_policy_at_noon)
+    let mut s = base_state(43_200, 0, 0);
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(900_000));
+    check(!r.accepted && r.reason == REASON_EXCEEDS_ACTIVE_CAP && r.policy_version == 2 && s.reserved_exposure == 0);
+
+    // 14: stale policy reference
+    let mut s = base_state(43_200, 0, 0);
+    let mut i = buy_intent(100_000);
+    i.has_ref_version = true;
+    i.ref_version = 1;
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, i);
+    check(!r.accepted && r.reason == REASON_STALE_POLICY_REFERENCE && r.policy_version == 2);
+
+    // 15 & 16: wrong scope (account & ref_scope)
+    let mut s = base_state(36_000, 0, 0);
+    let mut i = buy_intent(100_000);
+    i.account_id = ACCT_999;
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, i);
+    check(!r.accepted && r.reason == REASON_WRONG_SCOPE);
+
+    let mut i2 = buy_intent(100_000);
+    i2.has_ref_scope = true;
+    i2.ref_scope = ACCT_999;
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, i2);
+    check(!r.accepted && r.reason == REASON_WRONG_SCOPE);
+
+    // 17: no applicable policy
+    let mut s = base_state(36_000, 0, 0);
+    s.p1 = empty_slot();
+    s.p2 = empty_slot();
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(100_000));
+    check(!r.accepted && r.reason == REASON_NO_APPLICABLE_POLICY);
+
+    // 18: ambiguous policy
+    let mut s = base_state(36_000, 0, 0);
+    s.p2.effective_from = 0;
+    let r = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(100_000));
+    check(!r.accepted && r.reason == REASON_AMBIGUOUS_POLICY);
+
+    // 19: new cap below existing exposure -> flags over_cap_flag, no forced liquidation, blocks new exposure
+    let mut s = base_state(43_199, 900_000, 0);
+    let rt = advance_time(&mut s, ACTOR_POLICY_APPROVER, 43_200);
+    check(rt.accepted && rt.reason == REASON_TIME_ADVANCED_OVER_CAP && s.over_cap_flag && s.filled_exposure == 900_000);
+    let ro = submit_order(&mut s, ACTOR_TRADING_AGENT, buy_intent(10_000));
+    check(!ro.accepted && ro.reason == REASON_PRIOR_EXPOSURE_OVER_CAP && s.filled_exposure == 900_000 && s.reserved_exposure == 0);
+}
+
+#[test]
+fn test_canonical_19_scenarios() {
+    run_canonical_19_scenarios();
+}

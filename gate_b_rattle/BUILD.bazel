@@ -1,0 +1,16 @@
+load("//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+rattle_library(
+    name = "gate_b",
+)
+
+rattle_test(
+    name = "gate_b_test",
+    size = "small",
+    crate = ":gate_b",
+)
+
+rattle_library(
+    name = "gate_b.unproved",
+    proved = False,
+)

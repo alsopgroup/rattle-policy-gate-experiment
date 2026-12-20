@@ -1,0 +1,10 @@
+Date: 2026-12-20T03:31:56Z
+Host OS: Darwin 27.0.0
+Host Arch: arm64
+Rustc: rustc 1.88.0 (6b00bc388 2025-06-23)
+Cargo: cargo 1.88.0 (873a06493 2025-05-10)
+Python: Python 3.9.6
+Docker: Docker version 28.3.0, build 38b7060
+Docker VM: Arch=aarch64 CPUs=10 MemBytes=8218034176
+Pinned Rattle Commit: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+Upstream Target Requirement (rattle/README.md): x86-64 Linux with AVX2, 16 GiB RAM runtime, 32 GiB RAM + 12 cores + 4-6h for from-source ./bootstrap.sh

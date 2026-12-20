@@ -1,0 +1,362 @@
+
+$ uname -a && uname -m && nproc && (grep -m1 -o avx2 /proc/cpuinfo || echo NO_AVX2) && free -h && df -h
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
+x86_64
+16
+avx2
+               total        used        free      shared  buff/cache   available
+Mem:           396Gi        69Mi       396Gi          0B        31Mi       396Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+none            512G  4.0M  512G   1% /
+none            199G     0  199G   0% /dev
+none            397G     0  397G   0% /dev/shm
+none            199G     0  199G   0% /sys/fs/cgroup
+none            512G  508M  512G   1% /__modal/mounts
+none             45G  3.0G   42G   7% /run/modal.sock
+none            116G   12G  104G  10% /etc/resolv.conf
+none            512G  508M  512G   1% /__modal/volumes
+none            512G  508M  512G   1% /__modal/identity
+none            116G   12G  104G  10% /__modal/.debug_shell
+none            512G  508M  512G   1% /__modal/.task-startup
+none            4.0K     0  4.0K   0% /sys/devices/virtual/dmi
+none            512G  508M  512G   1% /__modal/.container-arguments
+[exit_code=0]
+
+$ git clone --depth 1 https://github.com/anthropics/rattle.git /vol/rattle
+Cloning into '/vol/rattle'...
+Updating files:   0% (517/59151)
+Updating files:   1% (592/59151)
+Updating files:   1% (1093/59151)
+Updating files:   2% (1184/59151)
+Updating files:   2% (1704/59151)
+Updating files:   3% (1775/59151)
+Updating files:   4% (2367/59151)
+Updating files:   4% (2472/59151)
+Updating files:   5% (2958/59151)
+Updating files:   5% (3404/59151)
+Updating files:   6% (3550/59151)
+Updating files:   6% (3730/59151)
+Updating files:   7% (4141/59151)
+Updating files:   7% (4273/59151)
+Updating files:   8% (4733/59151)
+Updating files:   8% (5186/59151)
+Updating files:   9% (5324/59151)
+Updating files:  10% (5916/59151)
+Updating files:  10% (6043/59151)
+Updating files:  11% (6507/59151)
+Updating files:  11% (6933/59151)
+Updating files:  12% (7099/59151)
+Updating files:  13% (7690/59151)
+Updating files:  13% (7824/59151)
+Updating files:  14% (8282/59151)
+Updating files:  14% (8705/59151)
+Updating files:  14% (8743/59151)
+Updating files:  15% (8873/59151)
+Updating files:  15% (9381/59151)
+Updating files:  16% (9465/59151)
+Updating files:  17% (10056/59151)
+Updating files:  17% (10285/59151)
+Updating files:  18% (10648/59151)
+Updating files:  18% (10702/59151)
+Updating files:  18% (11128/59151)
+Updating files:  19% (11239/59151)
+Updating files:  19% (11750/59151)
+Updating files:  20% (11831/59151)
+Updating files:  20% (11915/59151)
+Updating files:  20% (12269/59151)
+Updating files:  21% (12422/59151)
+Updating files:  21% (12774/59151)
+Updating files:  22% (13014/59151)
+Updating files:  22% (13284/59151)
+Updating files:  23% (13605/59151)
+Updating files:  23% (13890/59151)
+Updating files:  24% (14197/59151)
+Updating files:  24% (14458/59151)
+Updating files:  25% (14788/59151)
+Updating files:  25% (14801/59151)
+Updating files:  25% (15060/59151)
+Updating files:  26% (15380/59151)
+Updating files:  26% (15581/59151)
+Updating files:  27% (15971/59151)
+Updating files:  27% (16204/59151)
+Updating files:  28% (16563/59151)
+Updating files:  28% (16664/59151)
+Updating files:  29% (17154/59151)
+Updating files:  29% (17183/59151)
+Updating files:  29% (17555/59151)
+Updating files:  30% (17746/59151)
+Updating files:  30% (17875/59151)
+Updating files:  31% (18337/59151)
+Updating files:  31% (18635/59151)
+Updating files:  32% (18929/59151)
+Updating files:  32% (19315/59151)
+Updating files:  33% (19520/59151)
+Updating files:  33% (19885/59151)
+Updating files:  34% (20112/59151)
+Updating files:  34% (20402/59151)
+Updating files:  35% (20703/59151)
+Updating files:  35% (20969/59151)
+Updating files:  35% (21191/59151)
+Updating files:  36% (21295/59151)
+Updating files:  36% (21607/59151)
+Updating files:  37% (21886/59151)
+Updating files:  37% (22412/59151)
+Updating files:  38% (22478/59151)
+Updating files:  39% (23069/59151)
+Updating files:  39% (23296/59151)
+Updating files:  40% (23661/59151)
+Updating files:  40% (24042/59151)
+Updating files:  41% (24252/59151)
+Updating files:  42% (24844/59151)
+Updating files:  42% (24863/59151)
+Updating files:  42% (25192/59151)
+Updating files:  43% (25435/59151)
+Updating files:  43% (25651/59151)
+Updating files:  44% (26027/59151)
+Updating files:  44% (26405/59151)
+Updating files:  45% (26618/59151)
+Updating files:  45% (27176/59151)
+Updating files:  46% (27210/59151)
+Updating files:  47% (27801/59151)
+Updating files:  47% (27945/59151)
+Updating files:  48% (28393/59151)
+Updating files:  48% (28741/59151)
+Updating files:  49% (28984/59151)
+Updating files:  49% (29238/59151)
+Updating files:  49% (29272/59151)
+Updating files:  50% (29576/59151)
+Updating files:  50% (29991/59151)
+Updating files:  51% (30168/59151)
+Updating files:  51% (30721/59151)
+Updating files:  52% (30759/59151)
+Updating files:  53% (31351/59151)
+Updating files:  53% (31473/59151)
+Updating files:  54% (31942/59151)
+Updating files:  54% (32177/59151)
+Updating files:  55% (32534/59151)
+Updating files:  55% (32890/59151)
+Updating files:  56% (33125/59151)
+Updating files:  56% (33157/59151)
+Updating files:  57% (33717/59151)
+Updating files:  57% (33949/59151)
+Updating files:  58% (34308/59151)
+Updating files:  58% (34841/59151)
+Updating files:  59% (34900/59151)
+Updating files:  60% (35491/59151)
+Updating files:  60% (35544/59151)
+Updating files:  61% (36083/59151)
+Updating files:  61% (36284/59151)
+Updating files:  62% (36674/59151)
+Updating files:  62% (37085/59151)
+Updating files:  63% (37266/59151)
+Updating files:  63% (37393/59151)
+Updating files:  63% (37648/59151)
+Updating files:  64% (37857/59151)
+Updating files:  64% (38405/59151)
+Updating files:  65% (38449/59151)
+Updating files:  66% (39040/59151)
+Updating files:  66% (39195/59151)
+Updating files:  67% (39632/59151)
+Updating files:  67% (39864/59151)
+Updating files:  68% (40223/59151)
+Updating files:  68% (40500/59151)
+Updating files:  69% (40815/59151)
+Updating files:  69% (41124/59151)
+Updating files:  69% (41147/59151)
+Updating files:  70% (41406/59151)
+Updating files:  70% (41735/59151)
+Updating files:  71% (41998/59151)
+Updating files:  71% (42529/59151)
+Updating files:  72% (42589/59151)
+Updating files:  73% (43181/59151)
+Updating files:  73% (43190/59151)
+Updating files:  74% (43772/59151)
+Updating files:  74% (43957/59151)
+Updating files:  75% (44364/59151)
+Updating files:  75% (44811/59151)
+Updating files:  76% (44955/59151)
+Updating files:  76% (45032/59151)
+Updating files:  77% (45547/59151)
+Updating files:  77% (45566/59151)
+Updating files:  78% (46138/59151)
+Updating files:  78% (46427/59151)
+Updating files:  79% (46730/59151)
+Updating files:  79% (47271/59151)
+Updating files:  80% (47321/59151)
+Updating files:  81% (47913/59151)
+Updating files:  81% (48161/59151)
+Updating files:  82% (48504/59151)
+Updating files:  82% (48943/59151)
+Updating files:  83% (49096/59151)
+Updating files:  83% (49236/59151)
+Updating files:  83% (49616/59151)
+Updating files:  84% (49687/59151)
+Updating files:  85% (50279/59151)
+Updating files:  85% (50320/59151)
+Updating files:  86% (50870/59151)
+Updating files:  86% (51118/59151)
+Updating files:  87% (51462/59151)
+Updating files:  87% (51990/59151)
+Updating files:  88% (52053/59151)
+Updating files:  89% (52645/59151)
+Updating files:  89% (52831/59151)
+Updating files:  90% (53236/59151)
+Updating files:  90% (53350/59151)
+Updating files:  90% (53574/59151)
+Updating files:  91% (53828/59151)
+Updating files:  92% (54419/59151)
+Updating files:  92% (54483/59151)
+Updating files:  93% (55011/59151)
+Updating files:  93% (55341/59151)
+Updating files:  94% (55602/59151)
+Updating files:  94% (56170/59151)
+Updating files:  95% (56194/59151)
+Updating files:  96% (56785/59151)
+Updating files:  96% (56922/59151)
+Updating files:  97% (57377/59151)
+Updating files:  97% (57499/59151)
+Updating files:  97% (57537/59151)
+Updating files:  98% (57968/59151)
+Updating files:  98% (58175/59151)
+Updating files:  99% (58560/59151)
+Updating files:  99% (59057/59151)
+Updating files: 100% (59151/59151)
+Updating files: 100% (59151/59151), done.
+[exit_code=0]
+
+$ git -C /vol/rattle rev-parse HEAD && (git -C /vol/rattle checkout 3237c1496bb7566637d2bacf51c67d8c984d4e56 || (git -C /vol/rattle fetch --depth 1 origin 3237c1496bb7566637d2bacf51c67d8c984d4e56 && git -C /vol/rattle checkout 3237c1496bb7566637d2bacf51c67d8c984d4e56)) && git -C /vol/rattle rev-parse HEAD
+3237c1496bb7566637d2bacf51c67d8c984d4e56
+Note: switching to '3237c1496bb7566637d2bacf51c67d8c984d4e56'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 3237c1496 Initial release
+3237c1496bb7566637d2bacf51c67d8c984d4e56
+[exit_code=0]
+
+$ cd /vol/rattle/antt && rustup target add x86_64-unknown-linux-musl && cd /vol/rattle/rattle && ./bootstrap.sh
+info: syncing channel updates for nightly-2026-08-15-x86_64-unknown-linux-gnu
+info: latest update on 2026-08-15 for version 1.99.0-nightly (d453bdd8f 2026-08-14)
+info: downloading 2 components
+info: component rust-std for target x86_64-unknown-linux-musl is up to date
+Stage 0
+    Updating crates.io index
+     Locking 1 package to highest Rust 1.99.0-nightly compatible version
+      Adding mimalloc v0.1.52 (/vol/rattle/rattle/bootstrap/image/for-antt)
+ Downloading crates ...
+  Downloaded memchr v2.8.3
+  Downloaded zmij v1.0.23
+  Downloaded itoa v1.0.18
+  Downloaded serde_json v1.0.151
+  Downloaded num-integer v0.1.47
+  Downloaded autocfg v1.5.0
+  Downloaded num-traits v0.2.19
+  Downloaded serde_core v1.0.229
+  Downloaded num-bigint v0.4.6
+  Downloaded libc v0.2.189
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling antt-matches v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-matches)
+   Compiling antt-elab v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-elab)
+   Compiling antt v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt)
+   Compiling antt-meter v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-meter)
+   Compiling mimalloc v0.1.52 (/vol/rattle/rattle/bootstrap/image/for-antt)
+   Compiling num-traits v0.2.19
+   Compiling antt-appendvec v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-appendvec)
+   Compiling antt-process-sys v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-process-sys)
+   Compiling antt-bytes v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-bytes)
+   Compiling antt-terms v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-terms)
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.6
+   Compiling antt-ide v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-ide)
+   Compiling antt-values v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-values)
+   Compiling antt-judge v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/kernels/judge)
+   Compiling antt-formats v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-formats)
+   Compiling antt-lsp v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-lsp)
+   Compiling antt-text v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-text)
+   Compiling antt-tree v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-tree)
+   Compiling antt-refiner v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-refiner)
+   Compiling antt-native v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-native)
+   Compiling antt-tactics v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (/__modal/volumes/vo-wheAs7w1BHHhTmxFmYSE4V/rattle/antt/crates/antt-cli)
+    Finished `release` profile [optimized] target(s) in 14m 56s
+compiler/backend/abi/tables/assembly/src/Print.antt: note: this answer rests on 3 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+Stage 1
+syntax: 509 batches
+names: core
+names: os
+names: access
+names: global
+names: alloc
+names: heap
+names: std
+names: std_lemmas
+names: goal_lemmas
+names: limits
+names: base
+names: encoding
+names: stack
+names: mir
+names: memo
+names: walk
+names: pool
+names: parallel
+names: types
+names: foreign
+names: layout
+names: object
+names: assembler
+names: adapters
+names: runtime
+names: hosted
+names: table_listings
+names: table_linking
+names: recipes
+names: tables
+names: x64_refinement
+names: x64_backend
+names: wide_run
+names: machine
+names: x64
+names: x64_support
+names: parts
+names: x64_theory
+names: x64_performs
+names: x86_processor
+names: assembler_theory
+names: o3_interface
+names: ids
+names: wide_limits
+names: mid
+names: o3_graph
+names: link
+names: linux
+names: runtime_theory
+names: x64_linking
+names: codegen
+names: mir_library
+names: link_prune
+names: field_order
+names: syntax
+names: expansion
+names: traits
+names: resolve

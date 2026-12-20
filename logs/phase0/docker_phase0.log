@@ -1,0 +1,67 @@
+--- Container Environment ---
+Linux 48f428d73bef 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+CPU flags (avx2 check):
+avx2
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       651Mi       145Mi       616Ki       7.1Gi       7.0Gi
+Swap:          1.0Gi          0B       1.0Gi
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+2026/12/20 03:35:20 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
+2026/12/20 03:35:24 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
+bazel 9.4.0
+--- Running Upstream Rattle Bootstrap (bounded to 600s) ---
+info: syncing channel updates for nightly-2026-08-15-x86_64-unknown-linux-gnu
+info: latest update on 2026-08-15 for version 1.99.0-nightly (d453bdd8f 2026-08-14)
+info: downloading 5 components
+warn: the missing active toolchain `nightly-2026-08-15-x86_64-unknown-linux-gnu` has been auto-installed
+warn: auto-installation is deprecated for most `rustup` commands
+warn: scripts relying on this behavior in `rustup` may stop working in the future
+warn: to install the active toolchain, use `rustup install` instead
+warn: see <https://github.com/rust-lang/rustup/issues/4836> for more info
+info: downloading component rust-std
+Stage 0
+    Updating crates.io index
+     Locking 1 package to highest Rust 1.99.0-nightly compatible version
+      Adding mimalloc v0.1.52 (/work/upstream/rattle/rattle/bootstrap/image/for-antt)
+ Downloading crates ...
+  Downloaded autocfg v1.5.0
+  Downloaded itoa v1.0.18
+  Downloaded zmij v1.0.23
+  Downloaded num-integer v0.1.47
+  Downloaded num-traits v0.2.19
+  Downloaded memchr v2.8.3
+  Downloaded serde_core v1.0.229
+  Downloaded num-bigint v0.4.6
+  Downloaded serde_json v1.0.151
+  Downloaded libc v0.2.189
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling antt-matches v0.0.0 (/work/upstream/rattle/antt/crates/antt-matches)
+   Compiling antt-elab v0.0.0 (/work/upstream/rattle/antt/crates/antt-elab)
+   Compiling antt v0.0.0 (/work/upstream/rattle/antt/crates/antt)
+   Compiling antt-meter v0.0.0 (/work/upstream/rattle/antt/crates/antt-meter)
+   Compiling mimalloc v0.1.52 (/work/upstream/rattle/rattle/bootstrap/image/for-antt)
+   Compiling num-traits v0.2.19
+   Compiling antt-appendvec v0.0.0 (/work/upstream/rattle/antt/crates/antt-appendvec)
+   Compiling antt-process-sys v0.0.0 (/work/upstream/rattle/antt/crates/antt-process-sys)
+   Compiling antt-bytes v0.0.0 (/work/upstream/rattle/antt/crates/antt-bytes)
+   Compiling antt-terms v0.0.0 (/work/upstream/rattle/antt/crates/antt-terms)
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.6
+   Compiling antt-ide v0.0.0 (/work/upstream/rattle/antt/crates/antt-ide)
+   Compiling antt-formats v0.0.0 (/work/upstream/rattle/antt/crates/antt-formats)
+   Compiling antt-lsp v0.0.0 (/work/upstream/rattle/antt/crates/antt-lsp)
+   Compiling antt-tree v0.0.0 (/work/upstream/rattle/antt/crates/antt-tree)
+   Compiling antt-values v0.0.0 (/work/upstream/rattle/antt/crates/antt-values)
+   Compiling antt-judge v0.0.0 (/work/upstream/rattle/antt/kernels/judge)
+   Compiling antt-text v0.0.0 (/work/upstream/rattle/antt/crates/antt-text)
+   Compiling antt-refiner v0.0.0 (/work/upstream/rattle/antt/crates/antt-refiner)
+   Compiling antt-native v0.0.0 (/work/upstream/rattle/antt/crates/antt-native)
+   Compiling antt-tactics v0.0.0 (/work/upstream/rattle/antt/crates/antt-tactics)

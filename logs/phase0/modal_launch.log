@@ -1,0 +1,6 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-KdR8PSlj1gVVTHBGWjBhJY
+✓ Created objects.
+├── 🔨 Created mount <repo>/modal_rattle.py
+├── 🔨 Created function smoke_check.
+└── 🔨 Created function phase0_bootstrap.

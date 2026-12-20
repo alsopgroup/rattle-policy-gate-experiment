@@ -1,0 +1,12 @@
+[package]
+name = "gate_a_rust"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+mut_drop_reservations = []
+mut_strict_lt = []
+mut_omit_reservation = []
+mut_accept_unauthorized_policy = []
+mut_previous_policy_at_noon = []

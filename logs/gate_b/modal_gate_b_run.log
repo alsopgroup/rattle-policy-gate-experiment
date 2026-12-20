@@ -1,0 +1,12 @@
+
+=== GATE B SUMMARY ===
+baseline.tests_only: exit=0
+baseline.proofs: exit=0
+baseline.proved_tests: exit=0
+mutation.drop_reservations: tests_only=-4, proofs=1
+mutation.strict_lt_instead_of_le: tests_only=-4, proofs=0
+mutation.omit_reservation_on_accept: tests_only=-4, proofs=1
+mutation.accept_unauthorized_policy: tests_only=-4, proofs=1
+mutation.previous_policy_at_noon: tests_only=-4, proofs=1
+incomplete_spec_rattle: proofs=0, tests=0
+Saved full raw results to <repo>/logs/gate_b/gate_b_results.json
